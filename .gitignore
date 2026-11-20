@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+!.env.example
+uploads/
+ngrok-v3-stable-windows-amd64/
+MailHog_windows_386.exe
+*.log

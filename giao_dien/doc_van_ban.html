@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xem tài liệu - CML-QR</title>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            font-family: Arial, sans-serif;
+            background: #e5e7eb;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        main {
+            width: 100%;
+            min-height: 100vh;
+            padding: 15px 10px;
+        }
+
+        /* Thanh công cụ */
+        .thanhCongCu {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            width: min(100%, 1100px);
+            margin: 0 auto 15px;
+            padding: 0 10px;
+        }
+
+        .nhomTaiPDF {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+            max-width: min(100%, 560px);
+        }
+
+        #tenTepPDF {
+            margin: 0;
+            color: #4b5563;
+            font-size: 13px;
+            font-weight: 400;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .btnTaiPDF {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 11px 22px;
+            background: #4f46e5;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .btnTaiPDF:hover {
+            background: #4338ca;
+        }
+
+        .btnTaiPDF[hidden] {
+            display: none;
+        }
+
+        /* Khu vực PDF */
+        #khungPDFJS {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .trangPDF {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Khu vực văn bản */
+        #khungVanBan {
+            display: none;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .tieuDeVanBan {
+            margin: 0 0 10px;
+            color: #1f2937;
+            font-size: 23px;
+        }
+
+        .ngayTaoVanBan {
+            color: #6b7280;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        #noiDungVanBan {
+            color: #1f2937;
+            font-size: 16px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        /* Thông báo */
+        #thongBaoPDF,
+        #thongBaoVanBan {
+            display: none;
+            text-align: center;
+            color: #dc2626;
+            padding: 20px;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                padding: 5px 0;
+            }
+
+            .thanhCongCu {
+                justify-content: center;
+                padding: 8px 12px;
+                margin-bottom: 8px;
+            }
+
+            .nhomTaiPDF {
+                align-items: center;
+            }
+
+            #tenTepPDF {
+                text-align: center;
+            }
+
+            #khungPDFJS {
+                gap: 8px;
+            }
+
+            .trangPDF {
+                width: 100%;
+            }
+
+            #khungVanBan {
+                padding: 18px 14px;
+                border-radius: 0;
+            }
+
+            .tieuDeVanBan {
+                font-size: 20px;
+            }
+
+            #noiDungVanBan {
+                font-size: 16px;
+            }
+        }
+    </style>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+
+<body>
+    <main>
+
+        <header class="thanhCongCu">
+            <div class="nhomTaiPDF">
+                <a id="btnTaiPDF" class="btnTaiPDF" href="#" hidden>
+                    <i class="fa-solid fa-download"></i>
+                    Tải xuống PDF
+                </a>
+                <h1 id="tenTepPDF">Tài liệu PDF</h1>
+            </div>
+        </header>
+
+        <!-- Khu vực hiển thị PDF -->
+        <div id="khungPDFJS"></div>
+
+        <!-- Khu vực hiển thị văn bản -->
+        <section id="khungVanBan">
+            <h1 class="tieuDeVanBan">Nội dung văn bản</h1>
+            <div id="ngayTaoVanBan" class="ngayTaoVanBan"></div>
+            <div id="noiDungVanBan"></div>
+        </section>
+
+        <!-- Thông báo lỗi -->
+        <p id="thongBaoPDF"></p>
+        <p id="thongBaoVanBan"></p>
+
+    </main>
+
+    <script>
+        "use strict";
+
+        const $ = (id) => document.getElementById(id);
+
+        // Cấu hình PDF.js
+        if (typeof pdfjsLib !== "undefined") {
+            pdfjsLib.GlobalWorkerOptions.workerSrc =
+                "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        }
+
+        let taiLieuPDF = null;
+        let dangTaiPDF = false;
+
+        // ==========================================
+        // 1. ĐỌC VĂN BẢN DÀI
+        // ==========================================
+        async function taiVanBan() {
+            try {
+                const duongDan = location.pathname;
+                const maVanBan = duongDan.split("/").filter(Boolean).pop();
+
+                if (!maVanBan || maVanBan === "van-ban") {
+                    throw new Error("Không tìm thấy mã văn bản.");
+                }
+
+                const response = await fetch(
+                    "/api/van-ban-qr/" + encodeURIComponent(maVanBan),
+                    {
+                        method: "GET",
+                        credentials: "same-origin"
+                    }
+                );
+
+                const data = await response.json().catch(() => ({}));
+
+                if (!response.ok || !data.thanhCong) {
+                    throw new Error(
+                        data.thongBao || "Không tìm thấy nội dung văn bản."
+                    );
+                }
+
+                if (typeof data.noiDung !== "string") {
+                    throw new Error("Nội dung văn bản không hợp lệ.");
+                }
+
+                $("noiDungVanBan").textContent = data.noiDung;
+
+                if (data.ngayTao) {
+                    const ngayTao = new Date(data.ngayTao);
+
+                    $("ngayTaoVanBan").textContent =
+                        "Ngày tạo: " +
+                        ngayTao.toLocaleString("vi-VN");
+                }
+
+                $("khungVanBan").style.display = "block";
+
+                document.title = "Nội dung văn bản - CML-QR";
+
+            } catch (error) {
+                console.error("Lỗi tải văn bản:", error);
+
+                $("thongBaoVanBan").textContent =
+                    "Không thể hiển thị văn bản: " + error.message;
+
+                $("thongBaoVanBan").style.display = "block";
+            }
+        }
+
+        // ==========================================
+        // 2. TẢI VÀ HIỂN THỊ PDF
+        // ==========================================
+        async function taiPDF() {
+            if (dangTaiPDF) return;
+
+            dangTaiPDF = true;
+
+            try {
+                const url = new URLSearchParams(location.search).get("url");
+
+                if (!url) {
+                    throw new Error("Không tìm thấy đường dẫn PDF.");
+                }
+
+                const diaChiPDF = new URL(url, location.origin);
+
+                if (
+                    diaChiPDF.origin !== location.origin ||
+                    !/^\/uploads\/pdf\/[a-f0-9]{32}\.pdf$/i.test(
+                        diaChiPDF.pathname
+                    )
+                ) {
+                    throw new Error("Đường dẫn PDF không hợp lệ.");
+                }
+
+                const tenTepMaHoa = decodeURIComponent(
+                    diaChiPDF.pathname.split("/").pop() || "tai-lieu.pdf"
+                );
+                const btnTaiPDF = $("btnTaiPDF");
+
+                btnTaiPDF.href =
+                    "/api/pdf-qr/" +
+                    encodeURIComponent(tenTepMaHoa) +
+                    "/tai-ve";
+                btnTaiPDF.hidden = false;
+
+                let tenTep = tenTepMaHoa;
+                try {
+                    const response = await fetch(
+                        "/api/pdf-qr/" +
+                            encodeURIComponent(tenTepMaHoa) +
+                            "/thong-tin",
+                        {
+                            method: "GET",
+                            credentials: "same-origin"
+                        }
+                    );
+                    const data = await response.json().catch(() => ({}));
+                    if (
+                        response.ok &&
+                        data.thanhCong === true &&
+                        typeof data.tenGoc === "string" &&
+                        data.tenGoc.trim()
+                    ) {
+                        tenTep = data.tenGoc;
+                    } else {
+                        console.warn(
+                            "Không lấy được tên gốc của PDF:",
+                            data.thongBao || response.status
+                        );
+                    }
+                } catch (error) {
+                    console.warn("Không lấy được tên gốc của PDF:", error);
+                }
+
+                $("tenTepPDF").textContent = tenTep;
+                document.title = tenTep + " - CML-QR";
+
+                if (typeof pdfjsLib === "undefined") {
+                    throw new Error(
+                        "Không tải được thư viện PDF.js. Hãy kiểm tra kết nối mạng."
+                    );
+                }
+
+                taiLieuPDF = await pdfjsLib.getDocument({
+                    url: diaChiPDF.href
+                }).promise;
+
+                await hienThiTatCaTrangPDF();
+
+            } catch (error) {
+                console.error("Lỗi tải PDF:", error);
+
+                $("thongBaoPDF").textContent =
+                    "Không thể hiển thị PDF: " + error.message;
+
+                $("thongBaoPDF").style.display = "block";
+
+            } finally {
+                dangTaiPDF = false;
+            }
+        }
+
+        // ==========================================
+        // 3. HIỂN THỊ TẤT CẢ TRANG PDF
+        // ==========================================
+        async function hienThiTatCaTrangPDF() {
+            const khung = $("khungPDFJS");
+
+            khung.innerHTML = "";
+
+            for (
+                let soTrang = 1;
+                soTrang <= taiLieuPDF.numPages;
+                soTrang++
+            ) {
+                const trang = await taiLieuPDF.getPage(soTrang);
+
+                const viewportGoc = trang.getViewport({
+                    scale: 1
+                });
+
+                const rongToiDa = Math.max(
+                    200,
+                    khung.clientWidth - 20
+                );
+
+                const tiLe = rongToiDa / viewportGoc.width;
+
+                const viewport = trang.getViewport({
+                    scale: tiLe
+                });
+
+                const matDo = Math.max(
+                    window.devicePixelRatio || 1,
+                    2
+                );
+
+                const canvas = document.createElement("canvas");
+                const context = canvas.getContext("2d");
+
+                canvas.className = "trangPDF";
+
+                canvas.width = Math.floor(
+                    viewport.width * matDo
+                );
+
+                canvas.height = Math.floor(
+                    viewport.height * matDo
+                );
+
+                canvas.style.width =
+                    `${Math.floor(viewport.width)}px`;
+
+                canvas.style.height =
+                    `${Math.floor(viewport.height)}px`;
+
+                khung.appendChild(canvas);
+
+                await trang.render({
+                    canvasContext: context,
+                    viewport: viewport,
+                    transform: [
+                        matDo, 0,
+                        0, matDo,
+                        0, 0
+                    ]
+                }).promise;
+            }
+        }
+
+        // ==========================================
+        // 4. PHÂN BIỆT VĂN BẢN VÀ PDF
+        // ==========================================
+        function khoiTaoTrang() {
+            const laTrangVanBan =
+                location.pathname.startsWith("/van-ban/");
+
+            const laTrangPDF =
+                location.pathname === "/xem-pdf";
+
+            if (laTrangVanBan) {
+                taiVanBan();
+            } else if (laTrangPDF) {
+                taiPDF();
+            } else {
+                $("thongBaoVanBan").textContent =
+                    "Đường dẫn tài liệu không hợp lệ.";
+
+                $("thongBaoVanBan").style.display = "block";
+            }
+        }
+
+        khoiTaoTrang();
+    </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+1. mở mongodb
+
+2.Mở PowerShell tại thư mục dự án chạy lệnh dưới
+
+cd "D:\DO AN CN\web_tao_ma_qr"
+$env:QR_PUBLIC_BASE_URL = "https://handsaw-immunize-divisible.ngrok-free.dev"
+node server.js
+
+3.Mở một cửa sổ PowerShell khác, chuyển đến thư mục chứa ngrok.exe rồi chạy:
+
+.\ngrok.exe http 3000
+
+Giữ cửa sổ ngrok mở và kiểm tra trạng thái online

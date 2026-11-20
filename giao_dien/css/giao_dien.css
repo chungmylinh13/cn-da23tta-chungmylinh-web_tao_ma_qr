@@ -1,0 +1,728 @@
+/* ==============================
+   CAU HINH CHUNG
+================================= */
+
+:root {
+    --mau-chinh: #9333ea;
+    --mau-chinh-dam: #7e22ce;
+    --mau-nen: #f8fafc;
+    --mau-chu: #1e293b;
+    --mau-vien: #e2e8f0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--mau-chinh);
+    outline-offset: 2px;
+}
+
+/* ==============================
+   CAC TAB CHON LOAI MA QR
+================================= */
+
+.tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 112px;
+    min-height: 88px;
+    padding: 14px 10px;
+    border: 1px solid var(--mau-vien);
+    border-radius: 12px;
+    background-color: #fff;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tab-item i {
+    font-size: 19px;
+}
+
+.tab-item span {
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.tab-item:hover {
+    border-color: #c084fc;
+    background-color: #faf5ff;
+    transform: translateY(-1px);
+}
+
+.tab-item.active {
+    background-color: #f3e8ff;
+    border-color: var(--mau-chinh);
+    color: var(--mau-chinh-dam);
+}
+
+.tab-item.tab-all {
+    background-color: #7e22ce;
+    border-color: #7e22ce;
+    color: #fff;
+}
+
+.tab-item.tab-all:hover {
+    background-color: #6b21a8;
+}
+
+/* ==============================
+   CAC O NHAP LIEU
+================================= */
+
+.input-chuan,
+.textarea-chuan {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--mau-vien);
+    border-radius: 12px;
+    background-color: #f8fafc;
+    color: var(--mau-chu);
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s,
+                background-color 0.2s;
+}
+
+.input-chuan:focus,
+.textarea-chuan:focus {
+    outline: none;
+    border-color: var(--mau-chinh);
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgb(147 51 234 / 12%);
+}
+
+.textarea-chuan {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.color-input {
+    display: block;
+    width: 100%;
+    height: 44px;
+    padding: 4px;
+    border: 1px solid var(--mau-vien);
+    border-radius: 10px;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+/* ==============================
+   KHU VUC XEM TRUOC MA QR
+================================= */
+
+.qr-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 240px;
+    min-height: 240px;
+    max-width: 100%;
+    padding: 18px;
+    overflow: hidden;
+    border: 1px solid var(--mau-vien);
+    border-radius: 18px;
+    background-color: #f8fafc;
+    box-shadow: inset 0 2px 5px rgb(15 23 42 / 4%);
+}
+
+#qrcode {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    background-color: #fff;
+}
+
+#qrcode canvas,
+#qrcode img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+/* ==============================
+   CAC NUT CHUC NANG
+================================= */
+
+.btn-chinh,
+.btn-phu,
+.btn-xoa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn-chinh {
+    background-color: #9333ea;
+    color: #fff;
+    box-shadow: 0 6px 15px rgb(147 51 234 / 16%);
+}
+
+.btn-chinh:hover {
+    background-color: #7e22ce;
+    transform: translateY(-1px);
+}
+
+.btn-phu {
+    background-color: #f1f5f9;
+    color: #334155;
+}
+
+.btn-phu:hover {
+    background-color: #e2e8f0;
+}
+
+.btn-xoa {
+    background-color: #fff;
+    border: 1px solid var(--mau-vien);
+    color: #64748b;
+}
+
+.btn-xoa:hover {
+    background-color: #f8fafc;
+    color: #334155;
+}
+
+/* ==============================
+   THONG BAO TOAST
+================================= */
+
+.toast {
+    position: fixed;
+    z-index: 1000;
+    right: 20px;
+    bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: calc(100vw - 40px);
+    padding: 14px 18px;
+    border-radius: 12px;
+    background-color: #0f172a;
+    color: #fff;
+    box-shadow: 0 10px 30px rgb(15 23 42 / 18%);
+    font-size: 14px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.25s ease;
+}
+
+.toast.hien {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.toast i {
+    color: #34d399;
+}
+
+.toast.loi i {
+    color: #f87171;
+}
+
+/* ==============================
+   LICH SU MA QR
+================================= */
+
+.lich-su-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid var(--mau-vien);
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.lich-su-item:hover {
+    background-color: #faf5ff;
+}
+
+.lich-su-item h3 {
+    margin-bottom: 5px;
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.lich-su-item p {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.nut-lich-su {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background-color: #f3e8ff;
+    color: #7e22ce;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ==============================
+   RESPONSIVE
+================================= */
+
+
+@media (max-width: 640px) {
+    .tab-item {
+        width: 100px;
+        min-height: 80px;
+        padding: 10px 7px;
+    }
+
+    .qr-preview {
+        width: 230px;
+        min-height: 230px;
+    }
+
+    .toast {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .lich-su-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* Ẩn trạng thái và nội dung bên dưới mã QR */
+#trangThaiQR,
+#noiDungXemTruoc {
+    display: none !important;
+}
+
+/* Tạo khoảng cách bên dưới khung QR */
+.qr-preview {
+    margin-bottom: 24px !important;
+}
+
+/* Tạo khoảng cách phía trên nút tải PNG */
+#btnTaiPNG {
+    margin-top: 16px !important;
+}
+
+
+
+
+/* ==============================
+   BO CUC TRANG CHU - THEO DANG THE CHON LOAI QR
+   Giữ nguyên bảng màu tím hiện có của dự án.
+================================= */
+body {
+    background: #f8fafc;
+}
+
+header {
+    max-width: none !important;
+    width: 100%;
+    padding: 18px max(24px, calc((100% - 1550px) / 2)) !important;
+    background: #fff;
+    border-bottom: 1px solid var(--mau-vien);
+}
+
+main {
+    max-width: 1550px !important;
+}
+
+main > section:first-child {
+    margin-top: 48px !important;
+    margin-bottom: 42px !important;
+}
+
+main > section:first-child h1 {
+    font-size: clamp(30px, 3.2vw, 46px);
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+}
+
+main > section:first-child p {
+    margin-top: 14px;
+    font-size: clamp(14px, 1.35vw, 19px);
+}
+
+.qr-type-grid {
+    width: 100%;
+}
+
+.qr-type-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 32px;
+    min-width: 0;
+}
+
+.tab-item.qr-type-card {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+    width: 100%;
+    min-height: 128px;
+    padding: 22px 24px;
+    text-align: left;
+    border: 1px solid transparent;
+    border-radius: 16px;
+    background: #fff;
+    color: var(--mau-chu);
+    box-shadow: 0 12px 35px rgb(30 41 59 / 4%);
+    transform: none;
+}
+
+.tab-item.qr-type-card:hover,
+.tab-item.qr-type-card.active {
+    border-color: #d8b4fe;
+    background: #fff;
+    color: var(--mau-chu);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgb(126 34 206 / 9%);
+}
+
+.qr-type-icon {
+    display: flex;
+    flex: 0 0 64px;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 15px;
+    background: #f3e8ff;
+    color: var(--mau-chinh);
+}
+
+.qr-type-icon i {
+    font-size: 27px;
+}
+
+.qr-type-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+}
+
+.qr-type-copy strong {
+    color: #111827;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.qr-type-copy small {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+    text-align: left;
+}
+
+.qr-type-arrow {
+    flex: 0 0 auto;
+    margin-left: 4px;
+    color: #64748b;
+    font-size: 18px;
+    transition: transform .2s ease;
+}
+
+.qr-type-card:hover .qr-type-arrow {
+    color: var(--mau-chinh);
+    transform: translateX(4px);
+}
+
+.generator-workspace {
+    scroll-margin-top: 24px;
+    margin-bottom: 48px;
+}
+
+.generator-workspace[hidden] {
+    display: none !important;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 9px 12px;
+    border: 1px solid var(--mau-vien);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--mau-chinh-dam);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-back:hover {
+    background: #faf5ff;
+    border-color: #d8b4fe;
+}
+
+@media (max-width: 1024px) {
+    .qr-type-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+    .tab-item.qr-type-card {
+        min-height: 116px;
+        padding: 18px;
+        gap: 14px;
+    }
+    .qr-type-icon {
+        flex-basis: 56px;
+        width: 56px;
+        height: 56px;
+    }
+}
+
+@media (max-width: 640px) {
+    header {
+        padding: 14px 16px !important;
+    }
+    main > section:first-child {
+        margin-top: 34px !important;
+        margin-bottom: 28px !important;
+    }
+    .qr-type-cards {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+    .tab-item.qr-type-card {
+        min-height: 100px;
+        padding: 16px;
+    }
+    .qr-type-icon {
+        flex-basis: 52px;
+        width: 52px;
+        height: 52px;
+    }
+    .qr-type-copy strong {
+        font-size: 16px;
+    }
+    .qr-type-copy small {
+        font-size: 13px;
+    }
+    .btn-back {
+        padding: 8px;
+        font-size: 11px;
+    }
+}
+
+
+/* ==============================
+   GIAO DIEN THEO TUNG BUOC TAO QR
+   Phan bo sung, khong thay doi mau chu dao cu.
+================================= */
+.thanh-buoc-qr{display:flex;justify-content:center;align-items:center;gap:14px;margin:18px auto 26px;color:#94a3b8;font-size:14px;font-weight:600}
+.buoc-qr{padding:9px 16px;border-radius:999px;background:#fff;border:1px solid var(--mau-vien)}
+.buoc-qr.active{color:#fff;background:var(--mau-chinh);border-color:var(--mau-chinh)}
+body.buoc-nhap-qr #generatorWorkspace{max-width:920px;margin:0 auto}
+body.buoc-nhap-qr #generatorWorkspace>section:first-child{grid-column:span 12 / span 12}
+body.buoc-nhap-qr #generatorWorkspace>section:last-child{display:none}
+body.buoc-trang-tri-qr #generatorWorkspace{max-width:1280px}
+body.buoc-trang-tri-qr #generatorWorkspace>section:first-child{grid-column:span 7 / span 7}
+body.buoc-trang-tri-qr #generatorWorkspace>section:last-child{display:flex}
+body.buoc-trang-tri-qr #formDesc{display:none}
+.khung-xem-truoc-qr{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:100%;padding:18px;background:#fff;transition:all .2s ease}
+#vungMaQRXemTruoc {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+}
+#logoXemTruocQR {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 16%;
+    max-width: 16%;
+    max-height: 16%;
+    height: auto;
+    object-fit: contain;
+
+    padding: 4px;
+    background: #fff;
+    border-radius: 6px;
+    box-sizing: border-box;
+    z-index: 5;
+    pointer-events: none;
+}
+#chuKhungXemTruocQR{font-size:13px;font-weight:700;text-align:center;padding:8px 12px;color:#334155}
+.khung-xem-truoc-qr.co-khung-don{border:3px solid var(--mau-chinh);border-radius:12px;padding:14px}
+.khung-xem-truoc-qr.co-khung-noi-bat{border:5px solid var(--mau-chinh);border-radius:18px;padding:14px;box-shadow:0 8px 24px rgb(147 51 234 / 15%)}
+.khung-xem-truoc-qr.qr-vien-mem #qrcode svg{border-radius:12px;filter:contrast(1.04)}
+.khung-xem-truoc-qr.qr-tuong-phan #qrcode svg{filter:contrast(1.3)}
+.khung-xem-truoc-qr.qr-mat-dam #qrcode svg{filter:contrast(1.18)}
+[hidden]{display:none!important}
+@media(max-width:1023px){body.buoc-trang-tri-qr #generatorWorkspace>section:first-child,body.buoc-trang-tri-qr #generatorWorkspace>section:last-child{grid-column:span 12 / span 12}}
+
+
+/* Ghim cả cột xem trước theo vùng cuộn của bố cục chính ở bước trang trí */
+@media (min-width: 1024px) {
+    body.buoc-trang-tri-qr #generatorWorkspace > #vung-xem-truoc-qr {
+        position: sticky;
+        top: 88px;
+        align-self: start;
+        z-index: 20;
+    }
+}
+
+/* Trên màn hình nhỏ, xếp theo cột và không ghim bảng xem trước */
+@media (max-width: 1023px) {
+    body.buoc-trang-tri-qr #generatorWorkspace > #vung-xem-truoc-qr {
+        position: static;
+        top: auto;
+    }
+}
+
+
+/* Tăng kích thước mã QR ở khu vực xem trước */
+body.buoc-trang-tri-qr #khuVucXemTruocQR .qr-preview {
+    width: 100%;
+    max-width: 440px;
+    min-height: auto;
+    padding: 16px;
+    overflow: visible;
+}
+
+/* Mở rộng vùng chứa mã QR */
+body.buoc-trang-tri-qr #khuVucXemTruocQR #khungXemTruocQR {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px;
+}
+
+/* Hiển thị QR lớn và giữ tỷ lệ vuông */
+body.buoc-trang-tri-qr #khuVucXemTruocQR #qrcode {
+    width: 100%;
+    max-width: 376px;
+    margin: 0 auto;
+}
+
+/* Áp dụng cho mã QR dạng SVG, canvas hoặc ảnh */
+body.buoc-trang-tri-qr #khuVucXemTruocQR #qrcode svg,
+body.buoc-trang-tri-qr #khuVucXemTruocQR #qrcode canvas,
+body.buoc-trang-tri-qr #khuVucXemTruocQR #qrcode img {
+    display: block;
+    width: 100% !important;
+    max-width: 376px !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+}
+
+/* Kích thước mã QR trong phần xem trước */
+body.buoc-trang-tri-qr #khuVucXemTruocQR .qr-preview {
+    width: 100%;
+    max-width: 340px;
+    min-height: auto;
+    padding: 12px;
+    overflow: visible;
+}
+
+body.buoc-trang-tri-qr #khuVucXemTruocQR #khungXemTruocQR {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 300px;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+body.buoc-trang-tri-qr #khuVucXemTruocQR #qrcode {
+    width: 100%;
+    max-width: 284px;
+    margin: 0 auto;
+}
+
+body.buoc-trang-tri-qr #khuVucXemTruocQR #qrcode svg,
+body.buoc-trang-tri-qr #khuVucXemTruocQR #qrcode canvas,
+body.buoc-trang-tri-qr #khuVucXemTruocQR #qrcode img {
+    display: block;
+    width: 100% !important;
+    max-width: 284px !important;
+    height: auto !important;
+    margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+    body.buoc-trang-tri-qr #khuVucXemTruocQR .qr-preview {
+        max-width: 100%;
+        padding: 10px;
+    }
+
+    body.buoc-trang-tri-qr #khuVucXemTruocQR #khungXemTruocQR {
+        max-width: 100%;
+        padding: 6px;
+    }
+
+    body.buoc-trang-tri-qr #khuVucXemTruocQR #qrcode svg,
+    body.buoc-trang-tri-qr #khuVucXemTruocQR #qrcode canvas,
+    body.buoc-trang-tri-qr #khuVucXemTruocQR #qrcode img {
+        max-width: 100% !important;
+    }
+}
+/* Điều chỉnh vùng xem trước và kéo thả tệp */
+.qr-preview { width: min(100%, 360px); min-height: 320px; padding: 22px; }
+#qrcode svg, #qrcode canvas, #qrcode img { max-width: 100%; height: auto; }
+#dynamicFormContainer img { max-height: 420px; }
+#dynamicFormContainer iframe { min-height: 520px; }
+#dynamicFormContainer [class*="border-dashed"] { cursor: pointer; }
+#dynamicFormContainer [class*="border-dashed"]:hover { border-color: #9333ea; background: #faf5ff; }
+input[readonly] { background: #f8fafc; color: #64748b; cursor: default; }

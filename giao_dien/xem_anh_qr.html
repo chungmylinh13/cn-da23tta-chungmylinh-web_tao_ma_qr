@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4f46e5">
+    <title>Xem hình ảnh - CML-QR</title>
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; }
+        html, body {
+            margin: 0; min-height: 100%; font-family: Arial, sans-serif;
+            background: #f1f5f9; color: #1e293b;
+        }
+        body { min-height: 100vh; display: flex; flex-direction: column; }
+        main {
+            width: min(100% - 24px, 1050px); margin: 0 auto;
+            padding: 28px 0; flex: 1; display: flex;
+            flex-direction: column; justify-content: center;
+        }
+        .the {
+            background: #fff; border: 1px solid #e2e8f0;
+            border-radius: 20px; padding: 22px;
+            box-shadow: 0 12px 35px rgba(15, 23, 42, .08);
+        }
+        .dau-trang { text-align: center; margin-bottom: 18px; }
+        .dau-trang h1 { margin: 0; font-size: 24px; }
+        .dau-trang p { margin: 8px 0 0; color: #64748b; font-size: 14px; }
+        .khung-anh {
+            min-height: 280px; height: min(65vh, 680px);
+            display: flex; align-items: center; justify-content: center;
+            background: #f8fafc; border-radius: 14px; overflow: hidden;
+        }
+        #anhHienTai {
+            display: block; max-width: 100%; max-height: 100%;
+            width: auto; height: auto; object-fit: contain;
+        }
+        .thanh-dieu-khien {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 18px;
+        flex-wrap: nowrap;
+        width: 100%;
+    }
+            
+        .nut {
+            border: 0; border-radius: 10px; padding: 12px 18px;
+            background: #4f46e5; color: white; font-weight: 700;
+            cursor: pointer; min-width: 125px;
+        }
+        .nut:hover:not(:disabled) { background: #4338ca; }
+        .nut:disabled { opacity: .4; cursor: not-allowed; }
+        #demAnh { min-width: 78px; text-align: center; color: #475569; font-weight: 700; }
+        #thongBao {
+            display: none; text-align: center; color: #b91c1c;
+            padding: 24px 10px; line-height: 1.6;
+        }
+        .chan-trang { text-align: center; color: #94a3b8; font-size: 12px; padding: 14px; }
+        @media (max-width: 600px) {
+            main { width: 100%; padding: 8px 0; }
+            .the { border-radius: 0; border-left: 0; border-right: 0; padding: 14px; }
+            .dau-trang h1 { font-size: 20px; }
+            .khung-anh { height: 62vh; min-height: 220px; }
+            .nut {
+    flex: 0 1 auto;
+    min-width: 0;
+    width: auto;
+    padding: 8px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+#demAnh {
+    flex: 0 0 auto;
+    min-width: 55px;
+    font-size: 13px;
+}
+        }
+
+       
+    </style>
+</head>
+<body>
+    <main>
+        <section class="the">
+            <header class="dau-trang">
+                <h1><i class="fa-regular fa-images"></i> Bộ sưu tập hình ảnh</h1>
+                <p>Chạm Trước hoặc Tiếp để xem các hình ảnh.</p>
+            </header>
+            <div id="thongBao" role="alert"></div>
+            <div id="khuVucTrinhChieu">
+                <div class="khung-anh">
+                    <img id="anhHienTai" alt="Hình ảnh trong bộ sưu tập">
+                </div>
+                <div class="thanh-dieu-khien">
+                    <button class="nut" id="btnTruoc" type="button">
+                        <i class="fa-solid fa-chevron-left"></i> Trước
+                    </button>
+                    <span id="demAnh" aria-live="polite">0 / 0</span>
+                    <button class="nut" id="btnTiep" type="button">
+                        Tiếp <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="chan-trang">Được tạo bằng CML-QR</footer>
+
+    <script>
+        "use strict";
+
+        const anhHienTai = document.getElementById("anhHienTai");
+        const btnTruoc = document.getElementById("btnTruoc");
+        const btnTiep = document.getElementById("btnTiep");
+        const demAnh = document.getElementById("demAnh");
+        const thongBao = document.getElementById("thongBao");
+        const khuVucTrinhChieu = document.getElementById("khuVucTrinhChieu");
+
+        let danhSachURL = [];
+        let viTriHienTai = 0;
+
+        function capNhatNut() {
+            demAnh.textContent = `${viTriHienTai + 1} / ${danhSachURL.length}`;
+            btnTruoc.disabled = viTriHienTai <= 0;
+            btnTiep.disabled = viTriHienTai >= danhSachURL.length - 1;
+        }
+
+        function hienThiAnh(index) {
+            if (index < 0 || index >= danhSachURL.length) return;
+            viTriHienTai = index;
+            anhHienTai.src = danhSachURL[viTriHienTai];
+            anhHienTai.alt = `Hình ảnh ${viTriHienTai + 1} trong ${danhSachURL.length}`;
+            capNhatNut();
+        }
+
+        btnTruoc.addEventListener("click", () => hienThiAnh(viTriHienTai - 1));
+        btnTiep.addEventListener("click", () => hienThiAnh(viTriHienTai + 1));
+
+        // Hỗ trợ chuyển ảnh bằng phím mũi tên trên máy tính.
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowLeft") hienThiAnh(viTriHienTai - 1);
+            if (event.key === "ArrowRight") hienThiAnh(viTriHienTai + 1);
+        });
+
+        async function taiBoSuuTap() {
+            try {
+                const maBoSuuTap = location.pathname.split("/").filter(Boolean).pop();
+                if (!maBoSuuTap) throw new Error("Không tìm thấy mã bộ sưu tập.");
+
+                const response = await fetch(
+                    "/api/hinh-anh-qr/bo-suu-tap/" + encodeURIComponent(maBoSuuTap),
+                    { credentials: "same-origin" }
+                );
+                const data = await response.json().catch(() => ({}));
+
+                if (!response.ok || !data.thanhCong || !Array.isArray(data.danhSachURL)) {
+                    throw new Error(data.thongBao || "Không thể tải bộ sưu tập ảnh.");
+                }
+
+                danhSachURL = data.danhSachURL.map((giaTri) => {
+                    const url = new URL(giaTri, location.origin);
+                    if (url.origin !== location.origin ||
+                        !url.pathname.startsWith("/uploads/qr-images/")) {
+                        throw new Error("Bộ sưu tập chứa đường dẫn ảnh không hợp lệ.");
+                    }
+                    return url.href;
+                });
+
+                if (!danhSachURL.length) throw new Error("Bộ sưu tập chưa có hình ảnh.");
+
+                document.title = `Bộ sưu tập ${danhSachURL.length} ảnh - CML-QR`;
+                hienThiAnh(0);
+                if (danhSachURL.length === 1) {
+                    btnTruoc.hidden = true;
+                    btnTiep.hidden = true;
+                }
+            } catch (error) {
+                console.error("Lỗi hiển thị bộ sưu tập:", error);
+                khuVucTrinhChieu.hidden = true;
+                thongBao.textContent = "Không thể hiển thị hình ảnh: " + error.message;
+                thongBao.style.display = "block";
+            }
+        }
+
+        taiBoSuuTap();
+    </script>
+</body>
+</html>

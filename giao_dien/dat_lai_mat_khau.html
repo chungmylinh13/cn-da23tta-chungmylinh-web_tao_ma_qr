@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt lại mật khẩu | CML-QR</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #ede9fe, #f5f3ff, #e0e7ff);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 430px;
+            padding: 38px 32px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 12px 40px rgba(91, 33, 182, 0.12);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 30px;
+            font-weight: bold;
+            color: #7e22ce;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1f2937;
+            margin-bottom: 24px;
+            font-size: 23px;
+        }
+
+        .description {
+            text-align: center;
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #9333ea;
+            box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #9333ea, #7e22ce);
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #thongBao {
+            display: none;
+            padding: 12px;
+            border-radius: 9px;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .success {
+            display: block !important;
+            color: #166534;
+            background: #dcfce7;
+        }
+
+        .error {
+            display: block !important;
+            color: #991b1b;
+            background: #fee2e2;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 22px;
+            text-align: center;
+            text-decoration: none;
+            color: #7e22ce;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        #formDatLai {
+            display: none;
+        }
+
+        #dangKiemTra {
+            text-align: center;
+            font-size: 14px;
+            color: #6b7280;
+            padding: 15px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">CML-QR</div>
+
+    <h2>Đặt lại mật khẩu</h2>
+
+    <div id="dangKiemTra">
+        Đang kiểm tra liên kết đặt lại mật khẩu...
+    </div>
+
+    <div id="thongBao"></div>
+
+    <form id="formDatLai">
+
+        <div class="form-group">
+            <label for="matKhau">Mật khẩu mới</label>
+            <input
+                type="password"
+                id="matKhau"
+                placeholder="Nhập mật khẩu mới"
+                minlength="8"
+                maxlength="72"
+                autocomplete="new-password"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="xacNhanMatKhau">
+                Xác nhận mật khẩu
+            </label>
+            <input
+                type="password"
+                id="xacNhanMatKhau"
+                placeholder="Nhập lại mật khẩu mới"
+                minlength="8"
+                maxlength="72"
+                autocomplete="new-password"
+                required
+            >
+        </div>
+
+        <button type="submit" id="btnDatLai">
+            Xác nhận đổi mật khẩu
+        </button>
+
+    </form>
+
+    <a href="dang_nhap.html" class="back-link">
+        ← Quay lại đăng nhập
+    </a>
+
+</div>
+
+<script>
+    const form = document.getElementById("formDatLai");
+    const thongBao = document.getElementById("thongBao");
+    const dangKiemTra = document.getElementById("dangKiemTra");
+    const btnDatLai = document.getElementById("btnDatLai");
+
+    // Lấy token từ đường dẫn email
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get("token");
+
+    function hienThongBao(noiDung, loai) {
+        thongBao.textContent = noiDung;
+        thongBao.className = loai;
+    }
+
+    // Kiểm tra token khi mở trang
+    async function kiemTraToken() {
+
+        if (!token) {
+            dangKiemTra.style.display = "none";
+            hienThongBao(
+                "Liên kết đặt lại mật khẩu không hợp lệ hoặc bị thiếu.",
+                "error"
+            );
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                `/api/dat-lai-mat-khau/${encodeURIComponent(token)}`
+            );
+
+            const data = await response.json();
+
+            dangKiemTra.style.display = "none";
+
+            if (!response.ok || !data.thanhCong) {
+                hienThongBao(
+                    data.message || "Liên kết đã hết hạn hoặc không hợp lệ.",
+                    "error"
+                );
+                return;
+            }
+
+            form.style.display = "block";
+
+        } catch (error) {
+            dangKiemTra.style.display = "none";
+
+            hienThongBao(
+                "Không thể kết nối đến máy chủ. Vui lòng thử lại.",
+                "error"
+            );
+        }
+    }
+
+    // Gửi mật khẩu mới đến server
+    form.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const matKhau = document.getElementById("matKhau").value;
+        const xacNhanMatKhau =
+            document.getElementById("xacNhanMatKhau").value;
+
+        if (matKhau.length < 8 || matKhau.length > 72) {
+            hienThongBao(
+                "Mật khẩu phải có từ 8 đến 72 ký tự.",
+                "error"
+            );
+            return;
+        }
+
+        if (matKhau !== xacNhanMatKhau) {
+            hienThongBao(
+                "Mật khẩu xác nhận không khớp.",
+                "error"
+            );
+            return;
+        }
+
+        btnDatLai.disabled = true;
+        btnDatLai.textContent = "Đang xử lý...";
+
+        try {
+
+            const response = await fetch(
+                `/api/dat-lai-mat-khau/${encodeURIComponent(token)}`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        mat_khau: matKhau,
+                        xac_nhan_mat_khau: xacNhanMatKhau
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Không thể đặt lại mật khẩu."
+                );
+            }
+
+            form.style.display = "none";
+
+            hienThongBao(
+                "Đặt lại mật khẩu thành công! Bạn sẽ được chuyển về trang đăng nhập.",
+                "success"
+            );
+
+            setTimeout(() => {
+                window.location.href = "dang_nhap.html";
+            }, 2500);
+
+        } catch (error) {
+
+            hienThongBao(error.message, "error");
+
+            btnDatLai.disabled = false;
+            btnDatLai.textContent = "Xác nhận đổi mật khẩu";
+        }
+    });
+
+    // Chạy kiểm tra khi trang được mở
+    kiemTraToken();
+
+</script>
+
+</body>
+</html>

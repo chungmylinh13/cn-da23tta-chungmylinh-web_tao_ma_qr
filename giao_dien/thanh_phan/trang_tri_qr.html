@@ -1,0 +1,758 @@
+<div id="khuVucTrangTriQR" class="khu-vuc-trang-tri" hidden>
+    <div class="cml-editor-moi">
+          
+
+        <!-- BẮT ĐẦU CÁC PHẦN TÙY CHỈNH QR -->
+        <div class="flex flex-col gap-5">
+
+        <div class="rounded-[24px] p-5 bg-white shadow-[3px_6px_24px_0px_rgba(74,70,148,0.04)]" data-cy="accordion-item-qr-pattern">
+<button aria-controls="accordion-content-0" aria-expanded="true" class="accordion-toggle w-full text-left flex items-center justify-between focus:outline-none" data-cy="accordion-qr-pattern" id="accordion-header-0" type="button">
+<div class="flex-1">
+<div class="flex items-center gap-3">
+<div class="bg-[#9333EA0D] aspect-square w-[56px] flex items-center justify-center rounded-[17px] text-[#9333EA]">
+<svg class="w-7 h-7" fill="currentColor" viewbox="0 0 24 24">
+<path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm10 0h2v2h-2v-2zm2-2h2v2h-2v-2zm2 2h2v2h-2v-2zm-4 4h2v2h-2v-2zm2-2h2v2h-2v-2zm2 2h2v2h-2v-2z"></path>
+</svg>
+</div>
+<div class="flex flex-col gap-1">
+<div class="text-[18px] font-semibold text-[#1C211B]">Mẫu QR</div>
+<div class="text-sm text-[#414147]">
+                Điều chỉnh hình dạng của các mô-đun QR để phù hợp với phong cách thương hiệu của bạn.
+              </div>
+</div>
+</div>
+</div>
+<svg aria-hidden="true" class="accordion-arrow w-5 h-5 ml-3 transition-transform duration-300 ease-out rotate-180" fill="#99A2B7" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z" fill-rule="evenodd"></path>
+</svg>
+</button>
+<div class="accordion-content-wrapper accordion-content-open">
+<div aria-labelledby="accordion-header-0" class="accordion-content accordion-content-visible" data-cy="accordion-content-qr-pattern" id="accordion-content-0" role="region">
+
+<!-- Pattern Style Selection -->
+<div class="radio-group" data-cy="radio-group-pattern-style">
+
+    <!-- Vuông: mặc định -->
+    <div class="radio-option selected" data-cy="radio-option-pattern-style-square">
+        <input checked class="sr-only" id="radio-pattern-style-square"
+               name="pattern-style" type="radio" value="square"/>
+        <label class="radio-label" for="radio-pattern-style-square">
+            <div class="radio-content">
+                <svg class="w-8 h-8 text-gray-800" fill="currentColor" viewbox="0 0 36 36">
+                    <rect height="12" width="12" x="4" y="4"></rect>
+                    <rect height="12" width="12" x="20" y="4"></rect>
+                    <rect height="12" width="12" x="4" y="20"></rect>
+                    <rect height="12" width="12" x="20" y="20"></rect>
+                </svg>
+            </div>
+            <span class="radio-text">Vuông</span>
+        </label>
+    </div>
+
+    <!-- Chấm tròn -->
+    <div class="radio-option" data-cy="radio-option-pattern-style-dots">
+        <input class="sr-only" id="radio-pattern-style-dots"
+               name="pattern-style" type="radio" value="dots"/>
+        <label class="radio-label" for="radio-pattern-style-dots">
+            <div class="radio-content">
+                <svg class="w-8 h-8 text-gray-800" fill="currentColor" viewbox="0 0 36 36">
+                    <circle cx="10" cy="10" r="6"></circle>
+                    <circle cx="26" cy="10" r="6"></circle>
+                    <circle cx="10" cy="26" r="6"></circle>
+                    <circle cx="26" cy="26" r="6"></circle>
+                </svg>
+            </div>
+            <span class="radio-text">Chấm tròn</span>
+        </label>
+    </div>
+
+    <!-- Bo góc -->
+    <div class="radio-option" data-cy="radio-option-pattern-style-rounded">
+        <input class="sr-only" id="radio-pattern-style-rounded"
+               name="pattern-style" type="radio" value="rounded"/>
+        <label class="radio-label" for="radio-pattern-style-rounded">
+            <div class="radio-content">
+                <svg class="w-8 h-8 text-gray-800" fill="currentColor" viewbox="0 0 36 36">
+                    <rect height="12" rx="4" width="12" x="4" y="4"></rect>
+                    <rect height="12" rx="4" width="12" x="20" y="4"></rect>
+                    <rect height="12" rx="4" width="12" x="4" y="20"></rect>
+                    <rect height="12" rx="4" width="12" x="20" y="20"></rect>
+                </svg>
+            </div>
+            <span class="radio-text">Bo góc</span>
+        </label>
+    </div>
+
+    <!-- Hình thoi -->
+    <div class="radio-option" data-cy="radio-option-pattern-style-diamond">
+        <input class="sr-only" id="radio-pattern-style-diamond"
+               name="pattern-style" type="radio" value="diamond"/>
+        <label class="radio-label" for="radio-pattern-style-diamond">
+            <div class="radio-content">
+                <svg class="w-8 h-8 text-gray-800" fill="currentColor" viewbox="0 0 36 36">
+                    <polygon points="10,3 17,10 10,17 3,10"></polygon>
+                    <polygon points="26,3 33,10 26,17 19,10"></polygon>
+                    <polygon points="10,19 17,26 10,33 3,26"></polygon>
+                    <polygon points="26,19 33,26 26,33 19,26"></polygon>
+                </svg>
+            </div>
+            <span class="radio-text">Hình thoi</span>
+        </label>
+    </div>
+
+</div>
+
+<!-- Pattern Color Selection -->
+<div class="mt-8 color-section">
+<div class="flex gap-[32px]">
+<div class="flex items-center mb-4">
+<input checked="" class="color-mode-radio w-4 h-4 text-purple-600 bg-gray-100 border-[#D7DBE6] cursor-pointer" id="radio-dx2cez" name="pattern-color" type="radio" value="single"/>
+<label class="ms-2 text-sm font-medium text-[#4A4F5C] cursor-pointer" for="radio-dx2cez">Một màu</label>
+</div>
+<div class="flex items-center mb-4">
+<input class="color-mode-radio w-4 h-4 text-purple-600 bg-gray-100 border-[#D7DBE6] cursor-pointer" id="radio-l6hbe2" name="pattern-color" type="radio" value="gradient"/>
+<label class="ms-2 text-sm font-medium text-[#4A4F5C] cursor-pointer" for="radio-l6hbe2">Màu gradient</label>
+</div>
+</div>
+<div class="flex gap-3 flex-wrap">
+<label class="color-picker-box bg-[#fff] border border-[#e5e7eb] rounded-[8px] cursor-pointer transition-all p-3 hover:border-purple-500 flex items-center gap-4 w-[155px]">
+<div class="overflow-hidden rounded-[8px] min-w-[44px] w-[44px] h-[44px] flex items-center justify-center relative border border-[#000]">
+<input class="color-input absolute cursor-pointer h-[60px] w-[60px]" id="cmlPatternColor1" type="color" value="#000000"/>
+</div>
+<div><span class="color-text text-[#121212] font-mono text-sm uppercase">#000000</span></div>
+</label>
+<label class="gradient-color-box hidden bg-[#fff] border border-[#e5e7eb] rounded-[8px] cursor-pointer transition-all p-3 hover:border-purple-500 flex items-center gap-4 w-[155px]">
+<div class="overflow-hidden rounded-[8px] min-w-[44px] w-[44px] h-[44px] flex items-center justify-center relative border border-[#000]">
+<input class="color-input absolute cursor-pointer h-[60px] w-[60px]" id="cmlPatternColor2" type="color" value="#9333EA"/>
+</div>
+<div><span class="color-text text-[#121212] font-mono text-sm uppercase">#9333EA</span></div>
+</label>
+</div>
+</div>
+</div>
+</div>
+</div><div class="rounded-[24px] p-5 bg-white shadow-[3px_6px_24px_0px_rgba(74,70,148,0.04)]" data-cy="accordion-item-eyes">
+<button aria-controls="accordion-content-1" aria-expanded="true" class="accordion-toggle w-full text-left flex items-center justify-between focus:outline-none" data-cy="accordion-eyes" id="accordion-header-1" type="button">
+<div class="flex-1">
+<div class="flex items-center gap-3">
+<div class="bg-[#9333EA0D] aspect-square w-[56px] flex items-center justify-center rounded-[17px] text-[#9333EA]">
+<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<rect height="16" rx="4" width="16" x="4" y="4"></rect>
+<circle cx="12" cy="12" fill="currentColor" r="4" stroke="none"></circle>
+</svg>
+</div>
+<div class="flex flex-col gap-1">
+<div class="text-[18px] font-semibold text-[#1C211B]">Mắt Ngoài &amp; Trong</div>
+<div class="text-sm text-[#414147]">Tuỳ chỉnh mắt ngoài và trong để có kiểu dáng độc đáo.</div>
+</div>
+</div>
+</div>
+<svg aria-hidden="true" class="accordion-arrow w-5 h-5 ml-3 transition-transform duration-300 ease-out rotate-180" fill="#99A2B7" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z" fill-rule="evenodd"></path>
+</svg>
+</button>
+<div class="accordion-content-wrapper accordion-content-open">
+<div aria-labelledby="accordion-header-1" class="accordion-content accordion-content-visible" data-cy="accordion-content-eyes" id="accordion-content-1" role="region">
+<!-- MẮT NGOÀI -->
+<div class="border-b border-[#E3E8F5] pb-6">
+<div class="mb-4 mt-0 flex flex-wrap items-center justify-between gap-3">
+<div class="font-semibold text-[#1C211B]">Mắt Ngoài</div>
+</div>
+<div class="radio-group" data-cy="radio-group-corners-squares-pattern-style">
+<div class="radio-option selected" data-cy="radio-option-corners-squares-pattern-">
+<input checked="" class="sr-only" id="radio-corners-squares-pattern-" name="corners-squares-pattern-style" type="radio" value=""/>
+<label class="radio-label" for="radio-corners-squares-pattern-">
+<div class="radio-content">
+<svg class="w-8 h-8 text-gray-500" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 36 36">
+<circle cx="18" cy="18" r="12"></circle><line x1="9.5" x2="26.5" y1="26.5" y2="9.5"></line>
+</svg>
+</div>
+<span class="radio-text">Mặc định</span>
+</label>
+</div>
+<div class="radio-option" data-cy="radio-option-corners-squares-pattern-square">
+<input class="sr-only" id="radio-corners-squares-pattern-square" name="corners-squares-pattern-style" type="radio" value="square"/>
+<label class="radio-label" for="radio-corners-squares-pattern-square">
+<div class="radio-content">
+<svg class="w-8 h-8 text-gray-800" fill="none" stroke="currentColor" stroke-width="4" viewbox="0 0 36 36">
+<rect height="24" width="24" x="6" y="6"></rect>
+</svg>
+</div>
+<span class="radio-text">Vuông</span>
+</label>
+</div>
+<div class="radio-option" data-cy="radio-option-corners-squares-pattern-dot">
+<input class="sr-only" id="radio-corners-squares-pattern-dot" name="corners-squares-pattern-style" type="radio" value="dot"/>
+<label class="radio-label" for="radio-corners-squares-pattern-dot">
+<div class="radio-content">
+<svg class="w-8 h-8 text-gray-800" fill="none" stroke="currentColor" stroke-width="4" viewbox="0 0 36 36">
+<circle cx="18" cy="18" r="12"></circle>
+</svg>
+</div>
+<span class="radio-text">Tròn</span>
+</label>
+</div>
+<div class="radio-option" data-cy="radio-option-corners-squares-pattern-extra-rounded">
+<input class="sr-only" id="radio-corners-squares-pattern-extra-rounded" name="corners-squares-pattern-style" type="radio" value="extra-rounded"/>
+<label class="radio-label" for="radio-corners-squares-pattern-extra-rounded">
+<div class="radio-content">
+<svg class="w-8 h-8 text-gray-800" fill="none" stroke="currentColor" stroke-width="4" viewbox="0 0 36 36">
+<rect height="24" rx="8" width="24" x="6" y="6"></rect>
+</svg>
+</div>
+<span class="radio-text">Bo góc</span>
+</label>
+</div>
+</div>
+<div class="mt-8 color-section">
+<div class="flex gap-[32px]">
+<div class="flex items-center mb-4">
+<input checked="" class="color-mode-radio w-4 h-4 text-purple-600 bg-gray-100 border-[#D7DBE6] cursor-pointer" id="radio-8oqz1a" name="corner-square-color" type="radio" value="single"/>
+<label class="ms-2 text-sm font-medium text-[#4A4F5C] cursor-pointer" for="radio-8oqz1a">Một màu</label>
+</div>
+<div class="flex items-center mb-4">
+<input class="color-mode-radio w-4 h-4 text-purple-600 bg-gray-100 border-[#D7DBE6] cursor-pointer" id="radio-wmj83f" name="corner-square-color" type="radio" value="gradient"/>
+<label class="ms-2 text-sm font-medium text-[#4A4F5C] cursor-pointer" for="radio-wmj83f">Màu gradient</label>
+</div>
+</div>
+<div class="flex gap-3 flex-wrap">
+<label class="color-picker-box bg-[#fff] border border-[#e5e7eb] rounded-[8px] cursor-pointer transition-all p-3 hover:border-purple-500 flex items-center gap-4 w-[155px]">
+<div class="overflow-hidden rounded-[8px] min-w-[44px] w-[44px] h-[44px] flex items-center justify-center relative border border-[#000]">
+<input class="color-input absolute cursor-pointer h-[60px] w-[60px]" id="cmlCornerSquareColor1" type="color" value="#000000"/>
+</div>
+<div><span class="color-text text-[#121212] font-mono text-sm uppercase">#000000</span></div>
+</label>
+<label class="gradient-color-box hidden bg-[#fff] border border-[#e5e7eb] rounded-[8px] cursor-pointer transition-all p-3 hover:border-purple-500 flex items-center gap-4 w-[155px]">
+<div class="overflow-hidden rounded-[8px] min-w-[44px] w-[44px] h-[44px] flex items-center justify-center relative border border-[#000]">
+<input class="color-input absolute cursor-pointer h-[60px] w-[60px]" id="cmlCornerSquareColor2" type="color" value="#9333EA"/>
+</div>
+<div><span class="color-text text-[#121212] font-mono text-sm uppercase">#9333EA</span></div>
+</label>
+</div>
+</div>
+</div>
+<!-- MẮT TRONG -->
+<div class="mt-0">
+<div class="mb-4 mt-5 flex flex-wrap items-center justify-between gap-3">
+<div class="font-semibold text-[#1C211B]">Mắt Trong</div>
+</div>
+<div class="radio-group" data-cy="radio-group-corners-dots-pattern-style">
+<div class="radio-option selected" data-cy="radio-option-corners-dots-pattern-">
+<input checked="" class="sr-only" id="radio-corners-dots-pattern-" name="corners-dots-pattern-style" type="radio" value=""/>
+<label class="radio-label" for="radio-corners-dots-pattern-">
+<div class="radio-content">
+<svg class="w-8 h-8 text-gray-500" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 36 36">
+<circle cx="18" cy="18" r="12"></circle><line x1="9.5" x2="26.5" y1="26.5" y2="9.5"></line>
+</svg>
+</div>
+<span class="radio-text">Mặc định</span>
+</label>
+</div>
+<div class="radio-option" data-cy="radio-option-corners-dots-pattern-square">
+<input class="sr-only" id="radio-corners-dots-pattern-square" name="corners-dots-pattern-style" type="radio" value="square"/>
+<label class="radio-label" for="radio-corners-dots-pattern-square">
+<div class="radio-content">
+<svg class="w-8 h-8 text-gray-800" fill="currentColor" viewbox="0 0 36 36">
+<rect height="16" width="16" x="10" y="10"></rect>
+</svg>
+</div>
+<span class="radio-text">Vuông</span>
+</label>
+</div>
+<div class="radio-option" data-cy="radio-option-corners-dots-pattern-dot">
+<input class="sr-only" id="radio-corners-dots-pattern-dot" name="corners-dots-pattern-style" type="radio" value="dot"/>
+<label class="radio-label" for="radio-corners-dots-pattern-dot">
+<div class="radio-content">
+<svg class="w-8 h-8 text-gray-800" fill="currentColor" viewbox="0 0 36 36">
+<circle cx="18" cy="18" r="8"></circle>
+</svg>
+</div>
+<span class="radio-text">Chấm tròn</span>
+</label>
+</div>
+<div class="radio-option" data-cy="radio-option-corners-dots-pattern-rounded">
+<input class="sr-only" id="radio-corners-dots-pattern-rounded" name="corners-dots-pattern-style" type="radio" value="rounded"/>
+<label class="radio-label" for="radio-corners-dots-pattern-rounded">
+<div class="radio-content">
+<svg class="w-8 h-8 text-gray-800" fill="none" stroke="currentColor" stroke-width="4" viewbox="0 0 36 36">
+<rect height="16" rx="5" width="16" x="10" y="10"></rect>
+</svg>
+</div>
+<span class="radio-text">Bo góc</span>
+</label>
+</div>
+</div>
+<div class="mt-8 color-section">
+<div class="flex gap-[32px]">
+<div class="flex items-center mb-4">
+<input checked="" class="color-mode-radio w-4 h-4 text-purple-600 bg-gray-100 border-[#D7DBE6] cursor-pointer" id="radio-2lhl0i" name="corner-dot-color" type="radio" value="single"/>
+<label class="ms-2 text-sm font-medium text-[#4A4F5C] cursor-pointer" for="radio-2lhl0i">Một màu</label>
+</div>
+<div class="flex items-center mb-4">
+<input class="color-mode-radio w-4 h-4 text-purple-600 bg-gray-100 border-[#D7DBE6] cursor-pointer" id="radio-e78mgl" name="corner-dot-color" type="radio" value="gradient"/>
+<label class="ms-2 text-sm font-medium text-[#4A4F5C] cursor-pointer" for="radio-e78mgl">Màu gradient</label>
+</div>
+</div>
+<div class="flex gap-3 flex-wrap">
+<label class="color-picker-box bg-[#fff] border border-[#e5e7eb] rounded-[8px] cursor-pointer transition-all p-3 hover:border-purple-500 flex items-center gap-4 w-[155px]">
+<div class="overflow-hidden rounded-[8px] min-w-[44px] w-[44px] h-[44px] flex items-center justify-center relative border border-[#000]">
+<input class="color-input absolute cursor-pointer h-[60px] w-[60px]" id="cmlCornerDotColor1" type="color" value="#000000"/>
+</div>
+<div><span class="color-text text-[#121212] font-mono text-sm uppercase">#000000</span></div>
+</label>
+<label class="gradient-color-box hidden bg-[#fff] border border-[#e5e7eb] rounded-[8px] cursor-pointer transition-all p-3 hover:border-purple-500 flex items-center gap-4 w-[155px]">
+<div class="overflow-hidden rounded-[8px] min-w-[44px] w-[44px] h-[44px] flex items-center justify-center relative border border-[#000]">
+<input class="color-input absolute cursor-pointer h-[60px] w-[60px]" id="cmlCornerDotColor2" type="color" value="#9333EA"/>
+</div>
+<div><span class="color-text text-[#121212] font-mono text-sm uppercase">#9333EA</span></div>
+</label>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="rounded-[24px] p-5 bg-white shadow-[3px_6px_24px_0px_rgba(74,70,148,0.04)]" data-cy="accordion-item-background">
+<button aria-controls="accordion-content-2" aria-expanded="true" class="accordion-toggle w-full text-left flex items-center justify-between focus:outline-none" data-cy="accordion-background" id="accordion-header-2" type="button">
+<div class="flex-1">
+<div class="flex items-center gap-3">
+<div class="bg-[#9333EA0D] aspect-square w-[56px] flex items-center justify-center rounded-[17px] text-[#9333EA]">
+<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="18" rx="4" width="18" x="3" y="3"></rect>
+<path d="M3 15l5-5 4 4 3-3 6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="8.5" cy="8.5" fill="currentColor" r="1.5" stroke="none"></circle>
+</svg>
+</div>
+<div class="flex flex-col gap-1">
+<div class="text-[18px] font-semibold text-[#1C211B]">Nền</div>
+<div class="text-sm text-[#414147]">Đặt nền đặc hoặc trong suốt để phù hợp vị trí.</div>
+</div>
+</div>
+</div>
+<svg aria-hidden="true" class="accordion-arrow w-5 h-5 ml-3 transition-transform duration-300 ease-out rotate-180" fill="#99A2B7" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z" fill-rule="evenodd"></path>
+</svg>
+</button>
+<div class="accordion-content-wrapper accordion-content-open">
+<div aria-labelledby="accordion-header-2" class="accordion-content accordion-content-visible" data-cy="accordion-content-background" id="accordion-content-2" role="region">
+<div class="color-section">
+<div class="flex gap-[32px] transition-opacity duration-200" id="bg-mode-group">
+<div class="flex items-center mb-4">
+<input checked="" class="color-mode-radio w-4 h-4 text-purple-600 bg-gray-100 border-[#D7DBE6] cursor-pointer" id="radio-hsexve" name="background-color" type="radio" value="single"/>
+<label class="ms-2 text-sm font-medium text-[#4A4F5C] cursor-pointer" for="radio-hsexve">Một màu</label>
+</div>
+<div class="flex items-center mb-4">
+<input class="color-mode-radio w-4 h-4 text-purple-600 bg-gray-100 border-[#D7DBE6] cursor-pointer" id="radio-9d7ah8" name="background-color" type="radio" value="gradient"/>
+<label class="ms-2 text-sm font-medium text-[#4A4F5C] cursor-pointer" for="radio-9d7ah8">Màu gradient</label>
+</div>
+</div>
+<div class="flex gap-4 flex-wrap items-center">
+<div class="flex gap-3 flex-wrap transition-opacity duration-200" id="bg-pickers-group">
+<label class="color-picker-box bg-[#fff] border border-[#e5e7eb] rounded-[8px] cursor-pointer transition-all p-3 hover:border-purple-500 flex items-center gap-4 w-[155px]">
+<div class="overflow-hidden rounded-[8px] min-w-[44px] w-[44px] h-[44px] flex items-center justify-center relative border border-[#d1d5db]">
+<input class="color-input absolute cursor-pointer h-[60px] w-[60px]" id="cmlBackgroundColor1" type="color" value="#FFFFFF"/>
+</div>
+<div><span class="color-text text-[#121212] font-mono text-sm uppercase">#FFFFFF</span></div>
+</label>
+<label class="gradient-color-box hidden bg-[#fff] border border-[#e5e7eb] rounded-[8px] cursor-pointer transition-all p-3 hover:border-purple-500 flex items-center gap-4 w-[155px]">
+<div class="overflow-hidden rounded-[8px] min-w-[44px] w-[44px] h-[44px] flex items-center justify-center relative border border-[#d1d5db]">
+<input class="color-input absolute cursor-pointer h-[60px] w-[60px]" id="cmlBackgroundColor2" type="color" value="#E0E7FF"/>
+</div>
+<div><span class="color-text text-[#121212] font-mono text-sm uppercase">#E0E7FF</span></div>
+</label>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="rounded-[24px] p-5 bg-white shadow-[3px_6px_24px_0px_rgba(74,70,148,0.04)]" data-cy="accordion-item-logo">
+<button aria-controls="accordion-content-3" aria-expanded="true" class="accordion-toggle w-full text-left flex items-center justify-between focus:outline-none" data-cy="accordion-logo" id="accordion-header-3" type="button">
+<div class="flex-1">
+<div class="flex items-center gap-3">
+<div class="bg-[#9333EA0D] aspect-square w-[56px] flex items-center justify-center rounded-[17px] text-[#9333EA]">
+<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="18" rx="5" width="18" x="3" y="3"></rect>
+<path d="M12 8v8M8 12h8" stroke-linecap="round"></path>
+</svg>
+</div>
+<div class="flex flex-col gap-1">
+<div class="text-[18px] font-semibold text-[#1C211B]">Thêm Logo</div>
+<div class="text-sm text-[#414147]">Thêm logo hoặc hình ảnh để làm nổi bật mã QR của bạn.</div>
+</div>
+</div>
+</div>
+<svg aria-hidden="true" class="accordion-arrow w-5 h-5 ml-3 transition-transform duration-300 ease-out rotate-180" fill="#99A2B7" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z" fill-rule="evenodd"></path>
+</svg>
+</button>
+<div class="accordion-content-wrapper accordion-content-open">
+<div aria-labelledby="accordion-header-3" class="accordion-content accordion-content-visible" data-cy="accordion-content-logo" id="accordion-content-3" role="region">
+<div class="mb-6 pb-6 border-b border-[#E3E8F5]">
+<div class="radio-group" data-cy="radio-group-qr-logo">
+<div class="radio-option" data-cy="radio-option-logo-style-none">
+<input class="sr-only" id="radio-logo-style-none" name="qr-logo" type="radio" value="none"/>
+<label class="radio-label" for="radio-logo-style-none">
+<div class="radio-content">
+<svg class="w-7 h-7 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle><line x1="5.6" x2="18.4" y1="18.4" y2="5.6"></line>
+</svg>
+</div>
+<span class="radio-text">Không có</span>
+</label>
+</div>
+<div class="radio-option" data-cy="radio-option-logo-style-custom">
+<input class="sr-only" id="radio-logo-style-custom" name="qr-logo" type="radio" value="custom"/>
+<input accept="image/*" class="hidden" id="custom-logo-file" type="file"/>
+<label class="radio-label" for="radio-logo-style-custom" id="custom-logo-label">
+<div class="radio-content" id="custom-logo-preview">
+<svg class="w-7 h-7 text-purple-600" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="radio-text">Tải lên</span>
+</label>
+</div>
+<div class="radio-option" data-cy="radio-option-logo-style-twitter">
+<input class="sr-only" id="radio-logo-style-twitter" name="qr-logo" type="radio" value="twitter"/>
+<label class="radio-label" for="radio-logo-style-twitter">
+<div class="radio-content">
+<svg class="w-7 h-7 text-[#1DA1F2]" fill="currentColor" viewbox="0 0 24 24">
+<path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"></path>
+</svg>
+</div>
+<span class="radio-text">Twitter</span>
+</label>
+</div>
+<div class="radio-option" data-cy="radio-option-logo-style-facebook">
+<input class="sr-only" id="radio-logo-style-facebook" name="qr-logo" type="radio" value="facebook"/>
+<label class="radio-label" for="radio-logo-style-facebook">
+<div class="radio-content">
+<svg class="w-7 h-7 text-[#1877F2]" fill="currentColor" viewbox="0 0 24 24">
+<path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path>
+</svg>
+</div>
+<span class="radio-text">Facebook</span>
+</label>
+</div>
+<div class="radio-option" data-cy="radio-option-logo-style-whatsapp">
+<input class="sr-only" id="radio-logo-style-whatsapp" name="qr-logo" type="radio" value="whatsapp"/>
+<label class="radio-label" for="radio-logo-style-whatsapp">
+<div class="radio-content">
+<svg class="w-7 h-7 text-[#25D366]" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm.029 19.72c-1.353 0-2.681-.34-3.854-.986l-4.274 1.121 1.142-4.167a7.674 7.674 0 01-1.087-3.953c0-4.253 3.46-7.713 7.713-7.713 4.254 0 7.714 3.46 7.714 7.713 0 4.253-3.46 7.985-7.354 7.985z"></path>
+</svg>
+</div>
+<span class="radio-text">WhatsApp</span>
+</label>
+</div>
+<div class="radio-option" data-cy="radio-option-logo-style-tiktok">
+<input class="sr-only" id="radio-logo-style-tiktok" name="qr-logo" type="radio" value="tiktok"/>
+<label class="radio-label" for="radio-logo-style-tiktok">
+<div class="radio-content">
+<svg class="w-7 h-7 text-gray-900" fill="currentColor" viewbox="0 0 24 24">
+<path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"></path>
+</svg>
+</div>
+<span class="radio-text">TikTok</span>
+</label>
+</div>
+<div class="radio-option" data-cy="radio-option-logo-style-youtube">
+<input class="sr-only" id="radio-logo-style-youtube" name="qr-logo" type="radio" value="youtube"/>
+<label class="radio-label" for="radio-logo-style-youtube">
+<div class="radio-content">
+<svg class="w-7 h-7 text-[#FF0000]" fill="currentColor" viewbox="0 0 24 24">
+<path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>
+</svg>
+</div>
+<span class="radio-text">YouTube</span>
+</label>
+</div>
+<div class="radio-option" data-cy="radio-option-logo-style-telegram">
+<input class="sr-only" id="radio-logo-style-telegram" name="qr-logo" type="radio" value="telegram"/>
+<label class="radio-label" for="radio-logo-style-telegram">
+<div class="radio-content">
+<svg class="w-7 h-7 text-[#26A5E4]" fill="currentColor" viewbox="0 0 24 24">
+<path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path>
+</svg>
+</div>
+<span class="radio-text">Telegram</span>
+</label>
+</div>
+<div class="radio-option" data-cy="radio-option-logo-style-instagram">
+<input class="sr-only" id="radio-logo-style-instagram" name="qr-logo" type="radio" value="instagram"/>
+<label class="radio-label" for="radio-logo-style-instagram">
+<div class="radio-content">
+<svg class="w-7 h-7 text-[#E4405F]" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path>
+</svg>
+</div>
+<span class="radio-text">Instagram</span>
+</label>
+</div>
+<div class="radio-option" data-cy="radio-option-logo-style-linkedin">
+<input class="sr-only" id="radio-logo-style-linkedin" name="qr-logo" type="radio" value="linkedin"/>
+<label class="radio-label" for="radio-logo-style-linkedin">
+<div class="radio-content">
+<svg class="w-7 h-7 text-[#0A66C2]" fill="currentColor" viewbox="0 0 24 24">
+<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
+</svg>
+</div>
+<span class="radio-text">LinkedIn</span>
+</label>
+</div>
+<div class="radio-option" data-cy="radio-option-logo-style-pinterest">
+<input class="sr-only" id="radio-logo-style-pinterest" name="qr-logo" type="radio" value="pinterest"/>
+<label class="radio-label" for="radio-logo-style-pinterest">
+<div class="radio-content">
+<svg class="w-7 h-7 text-[#BD081C]" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"></path>
+</svg>
+</div>
+<span class="radio-text">Pinterest</span>
+</label>
+</div>
+<div class="radio-option" data-cy="radio-option-logo-style-mail">
+<input class="sr-only" id="radio-logo-style-mail" name="qr-logo" type="radio" value="mail"/>
+<label class="radio-label" for="radio-logo-style-mail">
+<div class="radio-content">
+<svg class="w-7 h-7 text-[#EA4335]" fill="currentColor" viewbox="0 0 24 24">
+<path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path>
+</svg>
+</div>
+<span class="radio-text">Email</span>
+</label>
+</div>
+<div class="radio-option selected" data-cy="radio-option-logo-style-web">
+<input checked="" class="sr-only" id="radio-logo-style-web" name="qr-logo" type="radio" value="web"/>
+<label class="radio-label" for="radio-logo-style-web">
+<div class="radio-content">
+<svg class="w-7 h-7 text-[#9333EA]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="2" x2="22" y1="12" y2="12"></line>
+<path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+</svg>
+</div>
+<span class="radio-text">Website</span>
+</label>
+</div>
+</div>
+</div>
+<div class="transition-opacity duration-200" id="logo-settings-panel">
+<div class="flex justify-between flex-wrap gap-3 items-center mb-4">
+<div class="font-semibold text-[#1C211B]">Tùy chỉnh logo</div>
+<label class="inline-flex flex-row-reverse gap-3 items-center cursor-pointer">
+<input checked="" class="sr-only peer" id="hide-bg-dots-toggle" type="checkbox"/>
+<div class="relative w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-purple-300 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:w-5 after:h-5 after:transition-all peer-checked:bg-purple-600"></div>
+<span class="text-sm font-normal text-[#8990A4]">Ẩn các chấm nền</span>
+</label>
+</div>
+<div class="flex flex-col sm:flex-row gap-6">
+<div class="w-full pb-[26px]">
+<label class="block mb-2 text-sm font-normal text-gray-900" for="range-r8797d3so">Kích thước logo</label>
+<input class="qr-slider w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer relative z-10" id="range-r8797d3so" max="0.1" min="0.05" step="0.01" style="background: linear-gradient(90deg, rgb(147, 51, 234) 50%, rgb(229, 231, 235) 50%);" type="range" value="0.08"/>
+<div class="relative -mt-[12px] z-0">
+<div class="w-full h-2">
+<div class="absolute justify-between left-1 right-1 top-1 flex">
+<span class="w-fit text-center text-xs text-gray-600"><div class="mt-2.5 text-[#727990] text-[12px]">1x</div></span>
+<span class="w-fit text-center text-xs text-gray-600"><div class="mt-2.5 text-[#727990] text-[12px]">2x</div></span>
+<span class="w-fit text-center text-xs text-gray-600"><div class="mt-2.5 text-[#727990] text-[12px]">3x</div></span>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full pb-[26px]">
+<label class="block mb-2 text-sm font-normal text-gray-900" for="range-qpff2uiuo">Lề logo</label>
+<input class="qr-slider w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer relative z-10" id="range-qpff2uiuo" max="6" min="0" step="1" style="background: linear-gradient(90deg, rgb(147, 51, 234) 50%, rgb(229, 231, 235) 50%);" type="range" value="3"/>
+<div class="relative -mt-[12px] z-0">
+<div class="w-full h-2">
+<div class="absolute justify-between left-1 right-1 top-1 flex">
+<span class="w-fit text-center text-xs text-gray-600"><div class="mt-2.5 text-[#727990] text-[12px]">0</div></span>
+<span class="w-fit text-center text-xs text-gray-600"><div class="mt-2.5 text-[#727990] text-[12px]">1</div></span>
+<span class="w-fit text-center text-xs text-gray-600"><div class="mt-2.5 text-[#727990] text-[12px]">2</div></span>
+<span class="w-fit text-center text-xs text-gray-600"><div class="mt-2.5 text-[#727990] text-[12px]">3</div></span>
+<span class="w-fit text-center text-xs text-gray-600"><div class="mt-2.5 text-[#727990] text-[12px]">4</div></span>
+<span class="w-fit text-center text-xs text-gray-600"><div class="mt-2.5 text-[#727990] text-[12px]">5</div></span>
+<span class="w-fit text-center text-xs text-gray-600"><div class="mt-2.5 text-[#727990] text-[12px]">6</div></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="rounded-[24px] p-5 bg-white shadow-[3px_6px_24px_0px_rgba(74,70,148,0.04)]" data-cy="accordion-item-frame">
+<button aria-controls="accordion-content-4" aria-expanded="true" class="accordion-toggle w-full text-left flex items-center justify-between focus:outline-none" data-cy="accordion-frame" id="accordion-header-4" type="button">
+<div class="flex-1">
+<div class="flex items-center gap-3">
+<div class="bg-[#9333EA0D] aspect-square w-[56px] flex items-center justify-center rounded-[17px] text-[#9333EA]">
+<!-- Icon Frame (SVG thay thế cho /build/icons/url/frame.svg) -->
+<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="18" rx="2" stroke-dasharray="3 3" width="18" x="3" y="3"></rect>
+<rect height="10" width="10" x="7" y="7"></rect>
+</svg>
+</div>
+<div class="flex flex-col gap-1">
+<div class="text-[18px] font-semibold text-[#1C211B]">Thêm Khung</div>
+<div class="text-sm text-[#414147]">Thêm khung phong cách để làm nổi bật mã QR và thu hút chú ý.</div>
+</div>
+</div>
+</div>
+<svg aria-hidden="true" class="accordion-arrow w-5 h-5 ml-3 transition-transform duration-300 ease-out rotate-180" fill="#99A2B7" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z" fill-rule="evenodd"></path>
+</svg>
+</button>
+<div class="accordion-content-wrapper accordion-content-open">
+<div aria-labelledby="accordion-header-4" class="accordion-content accordion-content-visible" data-cy="accordion-content-frame" id="accordion-content-4" role="region">
+<div class="">
+<!-- Danh sách 9 kiểu khung -->
+<div class="radio-group" data-cy="radio-group-pattern-style">
+<!-- 1. None -->
+<div class="radio-option selected" data-cy="radio-option-frame-style-none">
+<input checked="" class="sr-only" id="radio-frame-style-none" name="frame-style" type="radio" value="none"/>
+<label class="radio-label" for="radio-frame-style-none">
+<div class="radio-content">
+<svg class="w-7 h-7 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<line x1="5.6" x2="18.4" y1="18.4" y2="5.6"></line>
+</svg>
+</div>
+<span class="radio-text">Không có</span>
+</label>
+</div>
+<!-- 2. Top & Bottom -->
+<div class="radio-option" data-cy="radio-option-frame-style-top_bottom">
+<input class="sr-only" id="radio-frame-style-top_bottom" name="frame-style" type="radio" value="top_bottom"/>
+<label class="radio-label" for="radio-frame-style-top_bottom">
+<div class="radio-content">
+<svg class="w-7 h-7 text-gray-800" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<rect height="4" rx="1" width="16" x="4" y="3"></rect>
+<rect height="4" rx="1" width="16" x="4" y="17"></rect>
+</svg>
+</div>
+<span class="radio-text">Trên dưới</span>
+</label>
+</div>
+<!-- 3. Top & Bottom w/ Border -->
+<div class="radio-option" data-cy="radio-option-frame-style-top_bottom_wborder">
+<input class="sr-only" id="radio-frame-style-top_bottom_wborder" name="frame-style" type="radio" value="top_bottom_wborder"/>
+<label class="radio-label" for="radio-frame-style-top_bottom_wborder">
+<div class="radio-content">
+<svg class="w-7 h-7 text-gray-800" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="18" rx="2" width="18" x="3" y="3"></rect>
+<line x1="3" x2="21" y1="8" y2="8"></line>
+<line x1="3" x2="21" y1="16" y2="16"></line>
+</svg>
+</div>
+<span class="radio-text">Viền 3 phần</span>
+</label>
+</div>
+<!-- 4. Top -->
+<div class="radio-option" data-cy="radio-option-frame-style-top">
+<input class="sr-only" id="radio-frame-style-top" name="frame-style" type="radio" value="top"/>
+<label class="radio-label" for="radio-frame-style-top">
+<div class="radio-content">
+<svg class="w-7 h-7 text-gray-800" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<rect height="6" rx="1" width="16" x="4" y="3"></rect>
+</svg>
+</div>
+<span class="radio-text">Chỉ trên</span>
+</label>
+</div>
+<!-- 5. Bottom -->
+<div class="radio-option" data-cy="radio-option-frame-style-bottom">
+<input class="sr-only" id="radio-frame-style-bottom" name="frame-style" type="radio" value="bottom"/>
+<label class="radio-label" for="radio-frame-style-bottom">
+<div class="radio-content">
+<svg class="w-7 h-7 text-gray-800" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<rect height="6" rx="1" width="16" x="4" y="15"></rect>
+</svg>
+</div>
+<span class="radio-text">Chỉ dưới</span>
+</label>
+</div>
+<!-- 6. Square -->
+<div class="radio-option" data-cy="radio-option-frame-style-square">
+<input class="sr-only" id="radio-frame-style-square" name="frame-style" type="radio" value="square"/>
+<label class="radio-label" for="radio-frame-style-square">
+<div class="radio-content">
+<svg class="w-7 h-7 text-gray-800" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<rect height="18" width="18" x="3" y="3"></rect>
+</svg>
+</div>
+<span class="radio-text">Khung vuông</span>
+</label>
+</div>
+<!-- 7. Squircle -->
+<div class="radio-option" data-cy="radio-option-frame-style-squircle">
+<input class="sr-only" id="radio-frame-style-squircle" name="frame-style" type="radio" value="squircle"/>
+<label class="radio-label" for="radio-frame-style-squircle">
+<div class="radio-content">
+<svg class="w-7 h-7 text-gray-800" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<rect height="18" rx="5" width="18" x="3" y="3"></rect>
+</svg>
+</div>
+<span class="radio-text">Squircle</span>
+</label>
+</div>
+<!-- 8. Dashed -->
+<div class="radio-option" data-cy="radio-option-frame-style-dashed">
+<input class="sr-only" id="radio-frame-style-dashed" name="frame-style" type="radio" value="dashed"/>
+<label class="radio-label" for="radio-frame-style-dashed">
+<div class="radio-content">
+<svg class="w-7 h-7 text-gray-800" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<rect height="18" stroke-dasharray="3 2" width="18" x="3" y="3"></rect>
+</svg>
+</div>
+<span class="radio-text">Nét đứt</span>
+</label>
+</div>
+<!-- 9. Rounded Dashed -->
+<div class="radio-option" data-cy="radio-option-frame-style-rounded_dashed">
+<input class="sr-only" id="radio-frame-style-rounded_dashed" name="frame-style" type="radio" value="rounded_dashed"/>
+<label class="radio-label" for="radio-frame-style-rounded_dashed">
+<div class="radio-content">
+<svg class="w-7 h-7 text-gray-800" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<rect height="18" rx="5" stroke-dasharray="3 2" width="18" x="3" y="3"></rect>
+</svg>
+</div>
+<span class="radio-text">Đứt bo góc</span>
+</label>
+</div>
+</div>
+<div id="frameTextSettings" class="mt-4 space-y-2" hidden>
+<label for="chuKhungQR" class="block text-sm font-medium text-slate-700">Chữ hiển thị trong khung</label>
+<input id="chuKhungQR" type="text" maxlength="40" value="Quét mã QR tại đây" placeholder="Nhập chữ trên khung" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-100"/>
+</div>
+</div>
+        </div>
+        <!-- KẾT THÚC CÁC PHẦN TÙY CHỈNH QR -->
+
+        <!-- Nút quay lại bước nhập nội dung -->
+        <div class="mt-5 flex justify-start">
+            <button type="button" id="btnQuayLaiNhapQR" class="btn-phu">
+                <i class="fa-solid fa-arrow-left"></i> Quay lại nhập nội dung
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+<div id="cmlQrCompat" hidden aria-hidden="true">
+  <input type="color" id="qrColor" value="#000000">
+  <input type="color" id="bgColor" value="#ffffff">
+  <input type="color" id="mauMatQR" value="#000000">
+  <input type="color" id="mauNenMatQR" value="#ffffff">
+  <input type="range" id="kichThuocLogoQR" min="5" max="10" value="8">
+  <input type="file" id="tepLogoQR" accept="image/png,image/jpeg,image/webp">
+  <button type="button" id="btnXoaLogoQR"></button>
+  <select id="kieuKhungQR"><option value="khong">Không</option><option value="don">Đơn</option><option value="noi-bat">Nổi bật</option></select>
+  <select id="kichThuocTaiQR"><option value="500">500</option><option value="1000" selected>1000</option><option value="1500">1500</option><option value="2000">2000</option></select>
+  <select id="kieuNenQR"><option value="co-mau">Có màu</option><option value="trong-suot">Trong suốt</option></select>
+  <input type="radio" name="kieuDiemQR" value="square" checked>
+  <input type="radio" name="kieuDiemQR" value="rounded">
+  <input type="radio" name="kieuDiemQR" value="dots">
+  <input type="radio" name="kieuDiemQR" value="diamond">
+  <select id="kieuMatNgoaiQR"><option value="square">Vuông</option><option value="rounded">Bo góc</option><option value="circle">Tròn</option></select>
+  <select id="kieuMatTrongQR"><option value="square">Vuông</option><option value="rounded">Bo góc</option><option value="circle">Tròn</option></select>
+</div>

@@ -1,0 +1,31 @@
+<section id="khuVucXemTruocQR"
+         class="bg-white rounded-2xl shadow-xl shadow-slate-100 border border-slate-100 p-6 sm:p-8 flex flex-col items-center">
+    <div class="flex items-center justify-between w-full mb-6">
+        <h2 class="text-base font-bold text-slate-800">Xem trước mã QR</h2>
+        <span id="trangThaiQR" class="text-xs bg-purple-50 text-purple-600 px-3 py-1 rounded-full font-medium">Sẵn sàng</span>
+    </div>
+    <div class="qr-preview">
+        <div id="khungXemTruocQR" class="khung-xem-truoc-qr">
+            <div id="vungMaQRXemTruoc">
+                <div id="qrcode" aria-label="Mã QR xem trước"></div>
+                <img id="logoXemTruocQR" alt="Logo trên mã QR" hidden>
+            </div>
+            <div id="chuKhungXemTruocQR" hidden></div>
+        </div>
+    </div>
+    <p id="noiDungXemTruoc" class="w-full text-xs text-slate-500 text-center break-words mt-4 mb-6">
+        Nội dung mã QR sẽ hiển thị tại đây.
+    </p>
+    <div class="w-full space-y-3">
+        <label for="dinhDangTaiQR" class="block text-sm font-semibold text-slate-700">Định dạng tải xuống</label>
+        <select id="dinhDangTaiQR" class="input-chuan">
+            <option value="png">PNG</option>
+            <option value="jpg">JPG</option>
+            <option value="svg">SVG</option>
+            <option value="pdf">PDF</option>
+        </select>
+        <button type="button" id="btnTaiQR" class="btn-chinh">
+            <i class="fa-solid fa-download"></i> <span>Tải mã QR xuống</span>
+        </button>
+    </div>
+</section>

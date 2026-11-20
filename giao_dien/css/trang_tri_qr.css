@@ -1,0 +1,236 @@
+/* GIAO DIEN TRANG TRI QR MOI - trich tu mau giao dien nguoi dung cung cap */
+
+    #khuVucTrangTriQR {
+      font-family: 'Inter', sans-serif;
+      background-color: #F4F6FA;
+      color: #1C211B;
+    }
+
+    /* CSS cho Page Heading */
+    #khuVucTrangTriQR .page-heading {
+      margin-bottom: 24px;
+    }
+    #khuVucTrangTriQR .page-heading__content h1 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 24px;
+      font-weight: 700;
+      color: #1C211B;
+      margin-bottom: 6px;
+    }
+    #khuVucTrangTriQR .page-heading__content .sub-title {
+      font-size: 14px;
+      color: #6B7280;
+    }
+
+    /* CSS cho Accordion */
+    .accordion-content-wrapper {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease-out;
+    }
+    .accordion-content-wrapper.accordion-content-open {
+      grid-template-rows: 1fr;
+    }
+    .accordion-content {
+      overflow: hidden;
+    }
+    .accordion-content-visible {
+      padding-top: 24px;
+    }
+
+    /* CSS cho Radio Group chọn kiểu QR */
+    #khuVucTrangTriQR .radio-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 12px;
+    }
+    #khuVucTrangTriQR .radio-option {
+      position: relative;
+    }
+    #khuVucTrangTriQR .radio-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 2px solid #E5E7EB;
+      border-radius: 14px;
+      padding: 12px 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background-color: #FFFFFF;
+      height: 100%;
+    }
+    #khuVucTrangTriQR .radio-label:hover {
+      border-color: #C084FC;
+      background-color: #F8FAFC;
+    }
+    .radio-option.selected .radio-label,
+    #khuVucTrangTriQR .radio-option input:checked + .radio-label {
+      border-color: #9333EA;
+      background-color: #FAF5FF;
+      box-shadow: 0 2px 8px rgba(27, 85, 219, 0.12);
+    }
+    #khuVucTrangTriQR .radio-content {
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #khuVucTrangTriQR .radio-text {
+      font-size: 11px;
+      font-weight: 500;
+      color: #4B5563;
+      text-align: center;
+      line-height: 1.2;
+    }
+    #khuVucTrangTriQR .radio-option.selected .radio-text {
+      color: #9333EA;
+      font-weight: 600;
+    }
+
+    /* Tùy chỉnh input color */
+    #khuVucTrangTriQR input[type="color"] {
+      -webkit-appearance: none;
+      border: none;
+      padding: 0;
+    }
+    #khuVucTrangTriQR input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+    #khuVucTrangTriQR input[type="color"]::-webkit-color-swatch {
+      border: none;
+    }
+
+    /* Tùy chỉnh thanh trượt Range Slider */
+    #khuVucTrangTriQR input[type="range"].qr-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #7E22CE;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    #khuVucTrangTriQR input[type="range"].qr-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    #khuVucTrangTriQR input[type="range"].qr-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #7E22CE;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    /* CML-QR BRAND THEME - Đồng bộ màu tím/chàm của trang chủ */
+    #khuVucTrangTriQR {
+      --cml-primary: #9333EA;
+      --cml-primary-dark: #7E22CE;
+      --cml-primary-soft: #F3E8FF;
+      --cml-primary-pale: #FAF5FF;
+      --cml-indigo: #4F46E5;
+      --cml-text: #1E293B;
+      --cml-muted: #64748B;
+      --cml-border: #E2E8F0;
+    }
+
+    #khuVucTrangTriQR {
+      background: linear-gradient(135deg, #FAF5FF 0%, #F8FAFC 48%, #EEF2FF 100%);
+      color: var(--cml-text);
+    }
+    #khuVucTrangTriQR .page-heading__content h1 { color: var(--cml-text); }
+    #khuVucTrangTriQR .page-heading__content h1 > span {
+      background: #F3E8FF !important;
+      color: var(--cml-primary-dark) !important;
+    }
+    #khuVucTrangTriQR .page-heading__content .sub-title { color: var(--cml-muted); }
+
+    #khuVucTrangTriQR [data-cy^="accordion-item-"] {
+      border: 1px solid rgba(147, 51, 234, .09);
+      box-shadow: 0 10px 30px rgba(88, 28, 135, .055) !important;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    #khuVucTrangTriQR [data-cy^="accordion-item-"]:hover {
+      border-color: rgba(147, 51, 234, .2);
+      box-shadow: 0 14px 34px rgba(88, 28, 135, .085) !important;
+    }
+
+    #khuVucTrangTriQR .radio-label {
+      border-color: var(--cml-border);
+      border-radius: 13px;
+      background: #fff;
+    }
+    #khuVucTrangTriQR .radio-label:hover {
+      border-color: #C084FC;
+      background: var(--cml-primary-pale);
+    }
+    .radio-option.selected .radio-label,
+    #khuVucTrangTriQR .radio-option input:checked + .radio-label {
+      border-color: var(--cml-primary);
+      background: var(--cml-primary-soft);
+      box-shadow: 0 3px 10px rgba(147, 51, 234, .12);
+    }
+    #khuVucTrangTriQR .radio-text { color: #475569; }
+    #khuVucTrangTriQR .radio-option.selected .radio-text { color: var(--cml-primary-dark); }
+
+    #khuVucTrangTriQR input[type="radio"], input[type="checkbox"] { accent-color: var(--cml-primary); }
+    #khuVucTrangTriQR .color-picker-box, .gradient-color-box {
+      border-color: var(--cml-border) !important;
+      border-radius: 12px !important;
+      box-shadow: 0 2px 8px rgba(30, 41, 59, .025);
+    }
+    #khuVucTrangTriQR .color-picker-box:hover, .gradient-color-box:hover {
+      border-color: #C084FC !important;
+      background: var(--cml-primary-pale) !important;
+    }
+    #khuVucTrangTriQR .accordion-arrow { fill: #94A3B8; }
+    #khuVucTrangTriQR .border-b { border-color: #E9D5FF !important; }
+
+    #khuVucTrangTriQR input[type="range"].qr-slider::-webkit-slider-thumb { background: var(--cml-primary); }
+    #khuVucTrangTriQR input[type="range"].qr-slider::-moz-range-thumb { background: var(--cml-primary); }
+
+    #khuVucTrangTriQR button:focus-visible, #khuVucTrangTriQR input:focus-visible,
+    #khuVucTrangTriQR label:has(input:focus-visible) { outline-color: var(--cml-primary); }
+
+    @media (max-width: 640px) {
+      #khuVucTrangTriQR { padding: 16px !important; }
+      #khuVucTrangTriQR .page-heading__content h1 { font-size: 21px; }
+      #khuVucTrangTriQR .page-heading__content .sub-title { font-size: 13px; line-height: 1.55; }
+      #khuVucTrangTriQR [data-cy^="accordion-item-"] {
+        padding: 16px !important;
+        border-radius: 18px !important;
+      }
+      #khuVucTrangTriQR [data-cy^="accordion-item-"] .flex.items-center.gap-3 > div:first-child {
+        width: 46px;
+        min-width: 46px;
+        border-radius: 14px;
+      }
+    }
+
+  
+
+/* Đồng bộ các kiểu khung trong bước trang trí với bản xem trước. */
+#khungXemTruocQR.qr-frame-top,
+#khungXemTruocQR.qr-frame-bottom,
+#khungXemTruocQR.qr-frame-top_bottom,
+#khungXemTruocQR.qr-frame-top_bottom_wborder {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+#khungXemTruocQR.qr-frame-top { border: 0 !important; border-top: 3px solid var(--mau-chinh) !important; }
+#khungXemTruocQR.qr-frame-bottom { border: 0 !important; border-bottom: 3px solid var(--mau-chinh) !important; }
+#khungXemTruocQR.qr-frame-top_bottom { border: 0 !important; border-top: 3px solid var(--mau-chinh) !important; border-bottom: 3px solid var(--mau-chinh) !important; }
+#khungXemTruocQR.qr-frame-top_bottom_wborder { border: 5px solid var(--mau-chinh) !important; }
+#khungXemTruocQR.qr-frame-square { border: 3px solid var(--mau-chinh) !important; border-radius: 0 !important; }
+#khungXemTruocQR.qr-frame-squircle { border: 3px solid var(--mau-chinh) !important; border-radius: 26px !important; }
+#khungXemTruocQR.qr-frame-dashed { border: 3px dashed var(--mau-chinh) !important; border-radius: 0 !important; }
+#khungXemTruocQR.qr-frame-rounded_dashed { border: 3px dashed var(--mau-chinh) !important; border-radius: 22px !important; }

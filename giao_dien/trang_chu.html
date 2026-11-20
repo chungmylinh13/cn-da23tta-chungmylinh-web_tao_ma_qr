@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMLQR - Trình tạo mã QR</title>
+    <script>
+        if (new URLSearchParams(location.search).has("editQr")) {
+            document.documentElement.classList.add("qr-edit-start");
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+    
+    <!-- CSS đã tách -->
+    <link rel="stylesheet" href="css/giao_dien.css?v=20261119-7">
+    <link rel="stylesheet" href="css/trang_tri_qr.css?v=20261119-1">
+    <style>
+        #vung-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        html.qr-edit-start #tieuDeTrangChu,
+        html.qr-edit-start .qr-type-grid {
+            display: none !important;
+        }
+
+        html.qr-edit-start #generatorWorkspace {
+            display: grid !important;
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        html.qr-edit-start #generatorWorkspace > section:first-child {
+            grid-column: span 12 / span 12;
+        }
+
+        html.qr-edit-start #generatorWorkspace > section:last-child {
+            display: none !important;
+        }
+
+        html.qr-edit-start #vung-trang-tri-qr {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-50 via-slate-50 to-indigo-50 min-h-screen text-slate-800 flex flex-col">
+
+    <!-- 1. Phần đầu trang (Header) -->
+    <div id="vung-header"></div>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <section id="tieuDeTrangChu" class="text-center my-8">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                Tạo mã QR của riêng bạn
+            </h1>
+            <p class="mt-3 text-slate-600 text-sm sm:text-base">
+                Chọn loại nội dung, nhập thông tin và tải mã QR về thiết bị.
+            </p>
+        </section>
+
+        <!-- 2. Lưới chọn loại mã QR (Bước 0) -->
+        <div id="vung-chon-loai-qr"></div>
+
+        <!-- 3. Khu vực làm việc chính (Bước 1 & Bước 2) -->
+        <div id="generatorWorkspace" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start generator-workspace" hidden>
+            <section class="lg:col-span-7 bg-white rounded-2xl shadow-xl shadow-slate-100 border border-slate-100 p-6 sm:p-8">
+                <div class="flex items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-100">
+                    <div class="flex items-center gap-3">
+                        <div id="formIcon" class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-link"></i>
+                        </div>
+                        <div>
+                            <h2 id="formTitle" class="text-lg font-bold text-slate-800">Nhập liên kết URL</h2>
+                            <p id="formDesc" class="text-xs text-slate-500">Mã QR sẽ mở trang web khi được quét.</p>
+                        </div>
+                    </div>
+                    <button type="button" id="btnQuayLaiLoaiQR" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Chọn loại khác</button>
+                </div>
+
+                <!-- Ô nhập tên mã QR -->
+                <div id="khuVucTenMaQR" class="mt-6">
+                    <label for="tenMaQR" class="block text-sm font-medium text-slate-700 mb-2">
+                        Tên mã QR (không bắt buộc)
+                    </label>
+                    <input type="text" id="tenMaQR" maxlength="100" placeholder="Ví dụ: QR trang web cá nhân" class="input-chuan">
+                </div>
+
+                <!-- Các thuộc tính nội dung của loại QR được tạo bằng JavaScript -->
+                <div id="dynamicFormContainer" class="mt-4 space-y-4"></div>
+
+                <!-- Khu vực tùy chỉnh & trang trí QR (Bước 2) -->
+                <div id="vung-trang-tri-qr"></div>
+
+                <div id="khuVucNutTiepTuc" class="mt-6 flex justify-end">
+                    <button type="button" id="btnTiepTucTuyChinh" class="btn-chinh">Tạo mã QR và tùy chỉnh <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+            </section>
+
+            <!-- 4. Khu vực xem trước & tải xuống QR -->
+            <div id="vung-xem-truoc-qr" class="lg:col-span-5"></div>
+        </div>
+    </main>
+
+    <!-- Nạp các file thành phần và khởi chạy logic theo đúng thứ tự -->
+    <script src="js/hop_thoai.js"></script>
+    <script type="module" src="js/khoi_tao_ung_dung.js?v=20261120-6"></script>
+</body>
+</html>
