@@ -1,6 +1,6 @@
 "use strict";
 
-import { GIOI_HAN_VAN_BAN } from "./bieu_mau_nhap_qr.js?v=20261119-10";
+import { GIOI_HAN_VAN_BAN } from "./bieu_mau_nhap_qr.js?v=20261121-1";
 
 export function docGiaTri(id) { const input = document.getElementById("cml_" + id); return input ? input.value : ""; }
 
@@ -153,6 +153,62 @@ export function layNoiDungQR(tabHienTai, urlHinhAnhHienTai, urlPDFHienTai) {
                     ";S:" + escapeWifi(ssid) +
                     ";P:" + escapeWifi(security === "nopass" ? "" : password) +
                     ";H:" + hidden + ";;";
+            }
+
+            case "vcard": {
+                const name = docGiaTri("hoTenLienHe").trim();
+                const phone = docGiaTri("soDienThoaiLienHe").trim();
+                const phoneVietNam = phone
+                    ? chuanHoaSoDienThoaiVietNam(phone)
+                    : null;
+                const email = docGiaTri("emailLienHe").trim();
+                const emailInput = document.getElementById("cml_emailLienHe");
+
+                if (!name) {
+                    throw new Error("Vui lòng nhập họ và tên.");
+                }
+
+                if (!phone && !email) {
+                    throw new Error(
+                        "Vui lòng nhập số điện thoại hoặc email."
+                    );
+                }
+
+                if (phone && !phoneVietNam) {
+                    throw new Error(
+                        "Vui lòng nhập số điện thoại Việt Nam hợp lệ gồm 10 chữ số."
+                    );
+                }
+
+                if (email && emailInput && !emailInput.validity.valid) {
+                    throw new Error("Vui lòng nhập địa chỉ email hợp lệ.");
+                }
+
+                const escapeVCardText = (value) =>
+                    String(value)
+                        .replace(/\\/g, "\\\\")
+                        .replace(/\r\n|\r|\n/g, "\\n")
+                        .replace(/;/g, "\\;")
+                        .replace(/,/g, "\\,");
+                const escapedName = escapeVCardText(name);
+                const lines = [
+                    "BEGIN:VCARD",
+                    "VERSION:3.0",
+                    "N:;" + escapedName + ";;;",
+                    "FN:" + escapedName
+                ];
+
+                if (phoneVietNam) {
+                    lines.push(
+                        "TEL;TYPE=CELL:+84" + phoneVietNam.slice(1)
+                    );
+                }
+                if (email) {
+                    lines.push("EMAIL;TYPE=INTERNET:" + escapeVCardText(email));
+                }
+
+                lines.push("END:VCARD");
+                return lines.join("\r\n");
             }
 
             case "youtube": {

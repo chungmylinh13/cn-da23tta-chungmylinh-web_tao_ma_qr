@@ -1,7 +1,7 @@
 // =====================================================
 // CML-QR - TRÌNH TẠO MÃ QR
 // File: tao_ma_qr.js
-// Hỗ trợ: URL, Văn bản, Hình ảnh, PDF, Zalo, Wi-Fi,
+// Hỗ trợ: URL, Văn bản, Hình ảnh, PDF, Zalo, Wi-Fi, vCard,
 //         YouTube, Google Forms, PNG, SVG, MongoDB
 // =====================================================
 
@@ -14,14 +14,14 @@ import {
     GIOI_HAN_PDF,
     GIOI_HAN_QR_TRUC_TIEP,
     taoBieuMau
-} from "./bieu_mau_nhap_qr.js?v=20261120-6";
+} from "./bieu_mau_nhap_qr.js?v=20261121-1";
 // Lấy các hàm kiểm tra/chuyển nội dung và module xử lý văn bản dài.
 import {
     kiemTraURL,
     taoURLXemPDF,
     layNoiDungQR,
     createContentModule
-} from "./xu_ly_noi_dung_qr.js?v=20261119-10";
+} from "./xu_ly_noi_dung_qr.js?v=20261121-2";
 // Lấy hàm tạo QR, module hiển thị SVG và hàm tải tệp lên máy chủ.
 import { taoMaQR, createSvgModule } from "./dung_svg_qr.js?v=20261119-8";
 import { guiFileLenMayChu } from "./tai_tep_qr.js?v=20261120-6";
@@ -222,7 +222,7 @@ document.addEventListener("DOMContentLoaded", () => {
     async function taoDuLieuQRTheoDoi(duLieuGoc, requestId) { // Chọn nội dung QR thường hay URL theo dõi.
         if (requestId !== yeuCauMoiNhat) return null;
 
-        if (tabHienTai === "wifi") { // Mã Wi-Fi phải chứa payload gốc để điện thoại nhận diện trực tiếp.
+        if (tabHienTai === "wifi" || tabHienTai === "vcard") { // Giữ payload Wi-Fi/vCard gốc để thiết bị nhận diện trực tiếp.
             maTheoDoiQRHienTai = "";
             khoaTheoDoiQRHienTai = "";
             return duLieuGoc;

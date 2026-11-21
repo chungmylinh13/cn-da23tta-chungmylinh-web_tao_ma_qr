@@ -95,6 +95,34 @@ export const CAU_HINH = {
             ]
         },
 
+        vcard: {
+            title: "Tạo QR thông tin liên hệ",
+            desc: "Quét mã để lưu thông tin liên hệ vào danh bạ.",
+            icon: "fa-solid fa-address-card",
+            fields: [
+                {
+                    id: "hoTenLienHe",
+                    label: "Họ và tên",
+                    type: "text",
+                    placeholder: "Nguyễn Văn An",
+                    required: true
+                },
+                {
+                    id: "soDienThoaiLienHe",
+                    label: "Số điện thoại",
+                    type: "tel",
+                    placeholder: "0912345678"
+                },
+                {
+                    id: "emailLienHe",
+                    label: "Email",
+                    type: "email",
+                    placeholder: "email@example.com",
+                    help: "Nhập ít nhất số điện thoại hoặc email."
+                }
+            ]
+        },
+
         youtube: {
             title: "Tạo QR YouTube",
             desc: "Tạo mã QR dẫn đến video hoặc kênh YouTube.",

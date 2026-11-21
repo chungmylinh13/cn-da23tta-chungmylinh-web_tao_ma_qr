@@ -4,7 +4,25 @@ document.addEventListener("DOMContentLoaded", () => {
     const form=document.getElementById("dynamicFormContainer"), decorate=document.getElementById("khuVucTrangTriQR"), nameArea=document.getElementById("khuVucTenMaQR"), nextArea=document.getElementById("khuVucNutTiepTuc");
     const steps=document.querySelectorAll(".buoc-qr");
 
+    function dongTatCaNhomTrangTri() {
+        document.querySelectorAll(
+            "#khuVucTrangTriQR .accordion-toggle"
+        ).forEach((button) => {
+            button.setAttribute("aria-expanded", "false");
+            button.nextElementSibling?.classList.remove(
+                "accordion-content-open"
+            );
+            button.querySelector(".accordion-arrow")?.classList.remove(
+                "rotate-180"
+            );
+        });
+    }
+
     function setStep(step) {
+    if (step === 2) {
+        dongTatCaNhomTrangTri();
+    }
+
     body.classList.toggle("buoc-nhap-qr", step === 1);
     body.classList.toggle("buoc-trang-tri-qr", step === 2);
     body.classList.toggle("trang-chu-qr", step === 0);
@@ -75,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     if (heading && step === 1) {
-        heading.textContent = "Nhập nội dung mã QR";
+        heading.textContent = "Nhập nội dung";
     }
 
     if (heading && step === 2) {
@@ -396,6 +414,20 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("#khuVucTrangTriQR .accordion-toggle").forEach(btn => {
         btn.addEventListener("click", () => {
             const expanded = btn.getAttribute("aria-expanded") === "true";
+            if (!expanded) {
+                document.querySelectorAll(
+                    "#khuVucTrangTriQR .accordion-toggle"
+                ).forEach(otherButton => {
+                    if (otherButton === btn) return;
+                    otherButton.setAttribute("aria-expanded", "false");
+                    otherButton.nextElementSibling?.classList.remove(
+                        "accordion-content-open"
+                    );
+                    otherButton.querySelector(".accordion-arrow")?.classList.remove(
+                        "rotate-180"
+                    );
+                });
+            }
             btn.setAttribute("aria-expanded", String(!expanded));
             btn.nextElementSibling?.classList.toggle("accordion-content-open", !expanded);
             btn.querySelector(".accordion-arrow")?.classList.toggle("rotate-180", !expanded);

@@ -69,9 +69,9 @@ export function giaiMaWifi(payload) {
 import {
     GIOI_HAN_QR_TRUC_TIEP,
     taoBieuMau
-} from "./bieu_mau_nhap_qr.js?v=20261119-10";
+} from "./bieu_mau_nhap_qr.js?v=20261121-1";
 import { laySVGDaTao } from "./xuat_ma_qr.js?v=20261119-8";
-import { chuanHoaSoDienThoaiVietNam } from "./xu_ly_noi_dung_qr.js?v=20261119-10";
+import { chuanHoaSoDienThoaiVietNam } from "./xu_ly_noi_dung_qr.js?v=20261121-1";
 
 export function createHistoryModule(state) {
     function laySVGChoLichSu() {
@@ -393,6 +393,34 @@ export function createHistoryModule(state) {
             qr.du_lieu_qr ||
             qr.noi_dung ||
             "";
+
+        if (state.tabHienTai === "vcard") {
+            const giaiMaVCardText = (value) =>
+                value.replace(/\\([\\;,n])/gi, (_, escaped) =>
+                    escaped.toLowerCase() === "n" ? "\n" : escaped
+                );
+            const layTruongVCard = (tenTruong) => {
+                const line = payload
+                    .split(/\r?\n/)
+                    .find((item) =>
+                        new RegExp(
+                            "^" + tenTruong + "(?:;[^:]*)?:",
+                            "i"
+                        ).test(item)
+                    );
+                return line
+                    ? giaiMaVCardText(line.slice(line.indexOf(":") + 1))
+                    : "";
+            };
+
+            const name = state.$("cml_hoTenLienHe");
+            const phone = state.$("cml_soDienThoaiLienHe");
+            const email = state.$("cml_emailLienHe");
+            if (name) name.value = layTruongVCard("FN");
+            if (phone) phone.value = layTruongVCard("TEL");
+            if (email) email.value = layTruongVCard("EMAIL");
+            return;
+        }
 
         if (state.tabHienTai === "wifi") {
             const wifi = giaiMaWifi(payload);
