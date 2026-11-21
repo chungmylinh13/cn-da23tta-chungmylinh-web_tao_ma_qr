@@ -566,6 +566,17 @@ main > section:first-child p {
 .thanh-buoc-qr{display:flex;justify-content:center;align-items:center;gap:14px;margin:18px auto 26px;color:#94a3b8;font-size:14px;font-weight:600}
 .buoc-qr{padding:9px 16px;border-radius:999px;background:#fff;border:1px solid var(--mau-vien)}
 .buoc-qr.active{color:#fff;background:var(--mau-chinh);border-color:var(--mau-chinh)}
+.qr-progress{width:min(100%,900px);margin:18px auto 0;text-align:left}
+.qr-progress-label{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:10px;color:#64748b;font-size:12px}
+.qr-progress-label span{flex:0 0 auto;white-space:nowrap}
+.qr-progress-label span:first-child{color:#475569;font-weight:600}
+.qr-progress-label span:last-child{text-align:right}
+.qr-progress-track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%;max-width:900px;height:17px;margin:0 auto}
+.qr-progress-segment{min-width:0;border-radius:999px;background:#e2e8f0;transition:background-color .25s ease}
+.qr-progress-segment.is-complete{background:#7c3aed}
+.qr-progress-segment.is-loading{background:linear-gradient(90deg,#7c3aed 50%,#e2e8f0 50%)}
+.qr-progress.is-complete .qr-progress-label span:last-child{color:#15803d;font-weight:600}
+@media(max-width:640px){.qr-progress{margin-top:14px}.qr-progress-label{align-items:flex-start;flex-direction:column;gap:4px;font-size:clamp(8px,2.8vw,10px)}.qr-progress-label span:last-child{text-align:left}}
 body.buoc-nhap-qr #generatorWorkspace{max-width:920px;margin:0 auto}
 body.buoc-nhap-qr #generatorWorkspace>section:first-child{grid-column:span 12 / span 12}
 body.buoc-nhap-qr #generatorWorkspace>section:last-child{display:none}

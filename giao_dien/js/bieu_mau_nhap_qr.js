@@ -78,7 +78,7 @@ export const CAU_HINH = {
                 {
                     id: "matKhauWifi",
                     label: "Mật khẩu Wi-Fi",
-                    type: "text",
+                    type: "password",
                     placeholder: "Nhập mật khẩu Wi-Fi"
                 },
                 {
@@ -197,6 +197,46 @@ export function taoTruongNhap(ctx, wrapper, field) {
             input.setAttribute("data-qr-main-input", "true");
         }
 
+        let truongNhap = input;
+
+        if (field.id === "matKhauWifi") {
+            wrapper.classList.add("wifi-password-field");
+            const khungMatKhau = document.createElement("div");
+            khungMatKhau.className = "relative";
+            input.classList.add("pr-12");
+
+            const nutHienMatKhau = document.createElement("button");
+            nutHienMatKhau.type = "button";
+            nutHienMatKhau.className =
+                "absolute right-3 top-1/2 -translate-y-1/2 " +
+                "p-2 text-slate-500 hover:text-purple-700";
+            nutHienMatKhau.setAttribute(
+                "aria-label",
+                "Hiện mật khẩu Wi-Fi"
+            );
+            nutHienMatKhau.setAttribute("aria-pressed", "false");
+            nutHienMatKhau.innerHTML =
+                '<i class="fa-regular fa-eye" aria-hidden="true"></i>';
+            nutHienMatKhau.addEventListener("click", () => {
+                const hienMatKhau = input.type === "password";
+                input.type = hienMatKhau ? "text" : "password";
+                nutHienMatKhau.setAttribute(
+                    "aria-label",
+                    hienMatKhau ? "Ẩn mật khẩu Wi-Fi" : "Hiện mật khẩu Wi-Fi"
+                );
+                nutHienMatKhau.setAttribute(
+                    "aria-pressed",
+                    String(hienMatKhau)
+                );
+                nutHienMatKhau.innerHTML =
+                    `<i class="fa-regular ${
+                        hienMatKhau ? "fa-eye-slash" : "fa-eye"
+                    }" aria-hidden="true"></i>`;
+            });
+            khungMatKhau.append(input, nutHienMatKhau);
+            truongNhap = khungMatKhau;
+        }
+
         if (field.type === "checkbox") {
             const line = document.createElement("div");
             line.className = "flex items-center gap-3";
@@ -204,7 +244,7 @@ export function taoTruongNhap(ctx, wrapper, field) {
             wrapper.appendChild(line);
         } else {
             wrapper.appendChild(label);
-            wrapper.appendChild(input);
+            wrapper.appendChild(truongNhap);
         }
 
         if (field.help) {
@@ -218,11 +258,26 @@ export function taoTruongNhap(ctx, wrapper, field) {
             if (field.id === "baoMatWifi") {
                 const password = document.getElementById("cml_matKhauWifi");
                 if (password) {
-                    const wrap = password.parentElement;
+                    const wrap = password.closest(".wifi-password-field");
                     const hidden = input.value === "nopass";
-                    wrap.style.display = hidden ? "none" : "";
+                    if (wrap) wrap.style.display = hidden ? "none" : "";
                     password.required = !hidden;
-                    if (hidden) password.value = "";
+                    if (hidden) {
+                        password.value = "";
+                        password.type = "password";
+                        const toggle = password.parentElement.querySelector(
+                            'button[aria-label="Ẩn mật khẩu Wi-Fi"]'
+                        );
+                        if (toggle) {
+                            toggle.setAttribute(
+                                "aria-label",
+                                "Hiện mật khẩu Wi-Fi"
+                            );
+                            toggle.setAttribute("aria-pressed", "false");
+                            toggle.innerHTML =
+                                '<i class="fa-regular fa-eye" aria-hidden="true"></i>';
+                        }
+                    }
                 }
             }
             ctx.xuLyThayDoiNoiDung();

@@ -69,9 +69,9 @@ export function giaiMaWifi(payload) {
 import {
     GIOI_HAN_QR_TRUC_TIEP,
     taoBieuMau
-} from "./bieu_mau_nhap_qr.js?v=20261121-1";
+} from "./bieu_mau_nhap_qr.js?v=20261121-3";
 import { laySVGDaTao } from "./xuat_ma_qr.js?v=20261119-8";
-import { chuanHoaSoDienThoaiVietNam } from "./xu_ly_noi_dung_qr.js?v=20261121-1";
+import { chuanHoaSoDienThoaiVietNam } from "./xu_ly_noi_dung_qr.js?v=20261121-3";
 
 export function createHistoryModule(state) {
     function laySVGChoLichSu() {

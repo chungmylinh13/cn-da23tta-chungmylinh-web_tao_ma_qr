@@ -1,6 +1,6 @@
 "use strict";
 
-import { GIOI_HAN_VAN_BAN } from "./bieu_mau_nhap_qr.js?v=20261121-1";
+import { GIOI_HAN_VAN_BAN } from "./bieu_mau_nhap_qr.js?v=20261121-3";
 
 export function docGiaTri(id) { const input = document.getElementById("cml_" + id); return input ? input.value : ""; }
 

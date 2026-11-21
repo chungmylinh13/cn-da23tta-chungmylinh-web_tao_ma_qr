@@ -14,20 +14,20 @@ import {
     GIOI_HAN_PDF,
     GIOI_HAN_QR_TRUC_TIEP,
     taoBieuMau
-} from "./bieu_mau_nhap_qr.js?v=20261121-1";
+} from "./bieu_mau_nhap_qr.js?v=20261121-3";
 // Lấy các hàm kiểm tra/chuyển nội dung và module xử lý văn bản dài.
 import {
     kiemTraURL,
     taoURLXemPDF,
     layNoiDungQR,
     createContentModule
-} from "./xu_ly_noi_dung_qr.js?v=20261121-2";
+} from "./xu_ly_noi_dung_qr.js?v=20261121-4";
 // Lấy hàm tạo QR, module hiển thị SVG và hàm tải tệp lên máy chủ.
 import { taoMaQR, createSvgModule } from "./dung_svg_qr.js?v=20261119-8";
 import { guiFileLenMayChu } from "./tai_tep_qr.js?v=20261120-6";
 // Lấy module xuất tệp và module quản lý lịch sử/chỉnh sửa QR.
 import { taiTheoDinhDang } from "./xuat_ma_qr.js?v=20261119-8";
-import { createHistoryModule } from "./quan_ly_lich_su_qr.js?v=20261119-11";
+import { createHistoryModule } from "./quan_ly_lich_su_qr.js?v=20261119-13";
 
 // Chỉ khởi chạy sau khi trình duyệt đã tạo xong các phần tử HTML.
 document.addEventListener("DOMContentLoaded", () => {

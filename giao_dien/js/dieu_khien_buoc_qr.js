@@ -3,6 +3,48 @@ document.addEventListener("DOMContentLoaded", () => {
     const body=document.body, workspace=document.getElementById("generatorWorkspace"), title=document.getElementById("tieuDeTrangChu"), grid=document.getElementById("tabsContainer");
     const form=document.getElementById("dynamicFormContainer"), decorate=document.getElementById("khuVucTrangTriQR"), nameArea=document.getElementById("khuVucTenMaQR"), nextArea=document.getElementById("khuVucNutTiepTuc");
     const steps=document.querySelectorAll(".buoc-qr");
+    const progressPanel=document.getElementById("qrProgressPanel"), progress=document.getElementById("qrProgress");
+    const progressSegments=document.querySelectorAll("#qrProgress .qr-progress-segment");
+    const progressStep=document.getElementById("qrProgressStep"), progressStatus=document.getElementById("qrProgressStatus");
+    const tenBuoc=["Nhập thông tin","Chuyển sang trang trí"];
+
+    function capNhatTienTrinh(step, status) {
+        const soBuocHoanTat = step === 0 ? 0 : step;
+        const soBuocHienThi = step === 2 ? 2 : 1;
+        const chiSoTenBuoc = step === 2 ? 1 : 0;
+        const progressValue = Math.round(
+            (soBuocHoanTat / tenBuoc.length) * 100
+        );
+        if (progress) progress.setAttribute("aria-valuenow", String(progressValue));
+        progressSegments.forEach((segment, index) => {
+            segment.classList.toggle("is-complete", index < soBuocHoanTat);
+            segment.classList.remove("is-loading");
+        });
+        if (progressStep) {
+            progressStep.textContent =
+                `Bước ${soBuocHienThi}/2 · ${tenBuoc[chiSoTenBuoc]}`;
+        }
+        if (progressStatus) {
+            const noiDungTrangThai = status || "";
+            progressStatus.textContent = noiDungTrangThai;
+            progressStatus.hidden = !noiDungTrangThai;
+        }
+        progressPanel?.classList.toggle("is-complete", step === 2);
+    }
+
+    function capNhatTienTrinhDangTao() {
+        if (progress) progress.setAttribute("aria-valuenow", "75");
+        progressSegments.forEach((segment, index) => {
+            segment.classList.toggle("is-complete", index === 0);
+            segment.classList.toggle("is-loading", index === 1);
+        });
+        if (progressStep) progressStep.textContent = "Bước 2/2 · Đang tạo mã QR";
+        if (progressStatus) {
+            progressStatus.textContent = "Đang tạo mã QR...";
+            progressStatus.hidden = false;
+        }
+        progressPanel?.classList.remove("is-complete");
+    }
 
     function dongTatCaNhomTrangTri() {
         document.querySelectorAll(
@@ -19,6 +61,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function setStep(step) {
+    capNhatTienTrinh(step);
+    if (progressPanel) progressPanel.hidden = step === 0;
     if (step === 2) {
         dongTatCaNhomTrangTri();
     }
@@ -113,12 +157,6 @@ document.addEventListener("DOMContentLoaded", () => {
         location.pathname + (query ? "?" + query : "") + location.hash
     );
 
-    if (step !== 0) {
-        workspace?.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-    }
 }
     grid?.addEventListener("click",e=>{if(e.target.closest("[data-tab]"))setTimeout(()=>setStep(1),0);});
     document.getElementById("btnTiepTucTuyChinh")
@@ -146,6 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!qr) {
             const chuanBiQR = window.cmlChuanBiQRTruocKhiTuyChinh;
             if (typeof chuanBiQR !== "function") {
+                capNhatTienTrinh(1, "Chưa tạo được mã QR. Vui lòng thử lại.");
                 alert(
                     "Chưa có mã QR để tùy chỉnh. " +
                     "Vui lòng kiểm tra nội dung hoặc tải tệp lên hoàn tất."
@@ -157,9 +196,20 @@ document.addEventListener("DOMContentLoaded", () => {
             const noiDungNut = button.innerHTML;
             button.disabled = true;
             button.textContent = "Đang tạo mã QR...";
+            capNhatTienTrinhDangTao();
             try {
-                if (!await chuanBiQR()) return;
+                if (!await chuanBiQR()) {
+                    capNhatTienTrinh(
+                        1,
+                        "Chưa tạo được mã QR. Vui lòng kiểm tra thông tin."
+                    );
+                    return;
+                }
             } catch (error) {
+                capNhatTienTrinh(
+                    1,
+                    "Tạo mã QR chưa thành công. Vui lòng thử lại."
+                );
                 alert("Không thể tạo mã QR: " + error.message);
                 return;
             } finally {

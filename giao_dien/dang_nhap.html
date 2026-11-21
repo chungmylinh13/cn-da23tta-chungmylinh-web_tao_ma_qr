@@ -151,7 +151,9 @@
                 const response = await fetch("/api/quen-mat-khau", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:document.getElementById("emailQuenMatKhau").value.trim()})});
                 const data = await response.json();
                 if (!response.ok) throw new Error(data.message || "Không thể gửi email.");
-                await cmlHopThoai.thongBao(data.message || "Vui lòng kiểm tra hộp thư.");
+                await cmlHopThoai.thongBao(
+                    "Nếu email đã đăng ký, chúng tôi sẽ gửi hướng dẫn đặt lại mật khẩu."
+                );
                 forgotModal.classList.add("hidden"); forgotModal.classList.remove("flex");
             } catch(error) { await cmlHopThoai.thongBao(error.message); }
             finally { btn.disabled = false; btn.textContent = "Gửi hướng dẫn"; }

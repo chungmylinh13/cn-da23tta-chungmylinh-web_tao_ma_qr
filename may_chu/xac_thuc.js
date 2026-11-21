@@ -442,7 +442,7 @@ router.post("/quen-mat-khau", async (req, res) => {
 
         const taiKhoan = await TaiKhoan.findOne({ email });
         if (!taiKhoan) {
-            return res.json({ thanhCong: true, message: "Nếu email tồn tại, hướng dẫn đặt lại mật khẩu sẽ được gửi đến hộp thư của bạn." });
+            return res.json({ thanhCong: true, message: "Nếu email đã đăng ký, chúng tôi sẽ gửi hướng dẫn đặt lại mật khẩu." });
         }
 
         if (!process.env.SMTP_HOST) {
@@ -480,7 +480,7 @@ router.post("/quen-mat-khau", async (req, res) => {
             html: `<div style="margin:0;background:#f5f3ff;padding:32px 12px;font-family:Arial,sans-serif;color:#1f2937"><div style="max-width:560px;margin:auto;background:#fff;border-radius:16px;padding:32px;border:1px solid #e9d5ff"><div style="font-size:24px;font-weight:700;color:#7e22ce">CML-QR</div><h2 style="margin:24px 0 12px">Đặt lại mật khẩu</h2><p>Xin chào ${String(taiKhoan.ho_ten || "bạn").replace(/[<>]/g,"")},</p><p>Chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản CML-QR của bạn.</p><p style="margin:28px 0"><a href="${link}" style="background:#9333ea;color:#fff;text-decoration:none;padding:14px 22px;border-radius:10px;font-weight:600">Đặt lại mật khẩu</a></p><p>Liên kết có hiệu lực trong <b>15 phút</b> và chỉ sử dụng được một lần.</p><p style="font-size:13px;color:#64748b">Nếu bạn không yêu cầu đặt lại mật khẩu, hãy bỏ qua email này. Mật khẩu hiện tại của bạn vẫn an toàn.</p></div></div>`
         });
 
-        return res.json({ thanhCong: true, message: "Hướng dẫn đặt lại mật khẩu đã được gửi nếu email tồn tại." });
+        return res.json({ thanhCong: true, message: "Nếu email đã đăng ký, chúng tôi sẽ gửi hướng dẫn đặt lại mật khẩu." });
     } catch (error) {
         console.error("Lỗi gửi email đặt lại mật khẩu:", error);
         return res.status(500).json({ message: "Không thể gửi email đặt lại mật khẩu. Vui lòng thử lại sau." });
