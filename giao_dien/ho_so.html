@@ -442,13 +442,6 @@
                             Lưu thông tin
                         </button>
 
-                        <button type="reset" id="btnNhapLaiThongTin" hidden
-                                class="bg-slate-100 hover:bg-slate-200
-                                       text-slate-700 font-medium px-5 py-3
-                                       rounded-xl transition-all">
-
-                            Nhập lại
-                        </button>
                     </div>
                 </form>
 
@@ -690,7 +683,6 @@ async function taiThongTinNguoiDung() {
     ["ho_ten","email","so_dien_thoai"].forEach(id => document.getElementById(id).readOnly = true);
     dangChinhSuaThongTin = false;
     document.getElementById("btnLuuThongTin").hidden = true;
-    document.getElementById("btnNhapLaiThongTin").hidden = true;
     document.getElementById("btnChinhSuaThongTin").hidden = false;
 }
 
@@ -698,14 +690,9 @@ document.getElementById("btnChinhSuaThongTin").addEventListener("click", () => {
     dangChinhSuaThongTin = true;
     ["ho_ten","email","so_dien_thoai"].forEach(id => document.getElementById(id).readOnly = false);
     document.getElementById("btnLuuThongTin").hidden = false;
-    document.getElementById("btnNhapLaiThongTin").hidden = false;
     document.getElementById("btnChinhSuaThongTin").hidden = true;
     document.getElementById("ho_ten").focus();
 });
-formThongTin.addEventListener("reset", () => setTimeout(() => {
-    if (!dangChinhSuaThongTin) return;
-    taiThongTinNguoiDung();
-},0));
 
 formThongTin.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -760,7 +747,6 @@ formThongTin.addEventListener("submit", async (event) => {
         dangChinhSuaThongTin = false;
         ["ho_ten","email","so_dien_thoai"].forEach(id => document.getElementById(id).readOnly = true);
         document.getElementById("btnLuuThongTin").hidden = true;
-        document.getElementById("btnNhapLaiThongTin").hidden = true;
         document.getElementById("btnChinhSuaThongTin").hidden = false;
     } catch (error) {
         if (error.message !== "Phiên đăng nhập đã hết hạn.") {
