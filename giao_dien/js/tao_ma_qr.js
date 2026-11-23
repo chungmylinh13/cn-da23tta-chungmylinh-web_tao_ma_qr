@@ -14,20 +14,20 @@ import {
     GIOI_HAN_PDF,
     GIOI_HAN_QR_TRUC_TIEP,
     taoBieuMau
-} from "./bieu_mau_nhap_qr.js?v=20261121-3";
+} from "./bieu_mau_nhap_qr.js?v=20261121-4";
 // Lấy các hàm kiểm tra/chuyển nội dung và module xử lý văn bản dài.
 import {
     kiemTraURL,
     taoURLXemPDF,
     layNoiDungQR,
     createContentModule
-} from "./xu_ly_noi_dung_qr.js?v=20261121-4";
+} from "./xu_ly_noi_dung_qr.js?v=20261121-5";
 // Lấy hàm tạo QR, module hiển thị SVG và hàm tải tệp lên máy chủ.
 import { taoMaQR, createSvgModule } from "./dung_svg_qr.js?v=20261119-8";
 import { guiFileLenMayChu } from "./tai_tep_qr.js?v=20261120-6";
 // Lấy module xuất tệp và module quản lý lịch sử/chỉnh sửa QR.
 import { taiTheoDinhDang } from "./xuat_ma_qr.js?v=20261119-8";
-import { createHistoryModule } from "./quan_ly_lich_su_qr.js?v=20261119-13";
+import { createHistoryModule } from "./quan_ly_lich_su_qr.js?v=20261119-14";
 
 // Chỉ khởi chạy sau khi trình duyệt đã tạo xong các phần tử HTML.
 document.addEventListener("DOMContentLoaded", () => {
@@ -69,6 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let boHenVanBanDai = null; // Bộ hẹn trì hoãn lưu/xử lý văn bản dài.
     let promiseVanBanDaiDangChay = null; // Promise xử lý văn bản dài hiện tại.
     let noiDungVanBanDaiDangChay = ""; // Nội dung gắn với Promise đang xử lý.
+    let noiDungHTMLDangChay = ""; // Định dạng gắn với Promise đang xử lý.
     let boHenLuuLichSu = null; // Bộ hẹn trì hoãn lưu lịch sử.
 
     let urlHinhAnhHienTai = ""; // URL bộ ảnh đã tải lên.
@@ -76,6 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let urlPDFHienTai = ""; // URL PDF đã tải lên.
     let urlVanBanDaiHienTai = ""; // URL máy chủ lưu cho văn bản dài.
     let noiDungVanBanDaiCuoi = ""; // Văn bản dài gần nhất đã tải lên.
+    let noiDungHTMLVanBanDaiCuoi = ""; // Định dạng văn bản gần nhất đã tải lên.
 
     let idLichSuQRHienTai = ""; // ID bản ghi lịch sử đang chỉnh sửa.
     let khoaLichSuQRHienTai = ""; // Khóa nội dung để xác định bản ghi có đổi hay không.
@@ -130,6 +132,8 @@ document.addEventListener("DOMContentLoaded", () => {
         set urlVanBanDaiHienTai(value) { urlVanBanDaiHienTai = value; }, // Cập nhật URL văn bản dài.
         get noiDungVanBanDaiCuoi() { return noiDungVanBanDaiCuoi; }, // Đọc văn bản dài đã gửi gần nhất.
         set noiDungVanBanDaiCuoi(value) { noiDungVanBanDaiCuoi = value; }, // Cập nhật nội dung văn bản dài.
+        get noiDungHTMLVanBanDaiCuoi() { return noiDungHTMLVanBanDaiCuoi; },
+        set noiDungHTMLVanBanDaiCuoi(value) { noiDungHTMLVanBanDaiCuoi = value; },
         get duLieuQR() { return duLieuQR; }, // Đọc payload hiện được mã hóa.
         set duLieuQR(value) { duLieuQR = value; }, // Cập nhật payload QR.
         get duLieuGocQR() { return duLieuGocQR; }, // Đọc nội dung gốc trước theo dõi.
@@ -341,7 +345,18 @@ document.addEventListener("DOMContentLoaded", () => {
             // Nếu vượt giới hạn QR trực tiếp, chuyển sang xử lý văn bản dài.
             const laVanBanDai = // Văn bản dài phải lưu trên máy chủ rồi mã hóa URL.
                 tabHienTai === "text" &&
-                new TextEncoder().encode(text).length > GIOI_HAN_QR_TRUC_TIEP;
+                (
+                    new TextEncoder().encode(text).length >
+                        GIOI_HAN_QR_TRUC_TIEP ||
+                    Boolean(
+                        document.getElementById("cml_duLieu")
+                            ?.dataset.hasFormatting
+                    )
+                );
+            const noiDungHTML = laVanBanDai
+                ? document.getElementById("cml_duLieu")
+                    ?.innerHTML || ""
+                : "";
 
             if (laVanBanDai) {
                 // Xóa mã QR xem trước hiện tại.
@@ -351,7 +366,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 clearTimeout(boHenVanBanDai);
 
                 if (!choLuuLichSu) { // Khi đang nạp/chỉnh sửa thì xử lý ngay, không debounce.
-                    await contentModule.taoQRVanBanDai(text, requestId, false);
+                    await contentModule.taoQRVanBanDai(
+                        text,
+                        requestId,
+                        false,
+                        noiDungHTML
+                    );
                     return;
                 }
 
@@ -360,7 +380,8 @@ document.addEventListener("DOMContentLoaded", () => {
                         await contentModule.taoQRVanBanDai(
                             text,
                             requestId,
-                            true
+                            true,
+                            noiDungHTML
                         );
                     } catch (error) {
                         if (requestId !== yeuCauMoiNhat) return;
@@ -382,10 +403,12 @@ document.addEventListener("DOMContentLoaded", () => {
                     const promise = contentModule.taoQRVanBanDai(
                         text,
                         id,
-                        true
+                        true,
+                        noiDungHTML
                     );
                     promiseVanBanDaiDangChay = promise;
                     noiDungVanBanDaiDangChay = text;
+                    noiDungHTMLDangChay = noiDungHTML;
 
                     try { // Thử lưu văn bản dài và tạo QR từ URL trả về.
                         // Gọi hàm xử lý riêng dành cho văn bản dài.
@@ -408,6 +431,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         if (promiseVanBanDaiDangChay === promise) {
                             promiseVanBanDaiDangChay = null;
                             noiDungVanBanDaiDangChay = "";
+                            noiDungHTMLDangChay = "";
                         }
                     }
                 }, 1000);
@@ -476,9 +500,15 @@ document.addEventListener("DOMContentLoaded", () => {
             tabHienTai === "text"
                 ? docGiaTri("duLieu").normalize("NFC")
                 : "";
+        const htmlHienTai =
+            document.getElementById("cml_duLieu")
+                ?.dataset.hasFormatting
+                ? document.getElementById("cml_duLieu").innerHTML
+                : "";
         if (
             promiseVanBanDaiDangChay &&
-            noiDungHienTai === noiDungVanBanDaiDangChay
+            noiDungHienTai === noiDungVanBanDaiDangChay &&
+            htmlHienTai === noiDungHTMLDangChay
         ) {
             await promiseVanBanDaiDangChay;
             return Boolean(qrContainer.querySelector("svg"));
@@ -513,7 +543,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         // Xóa trường nhập và đặt lại các lựa chọn về mặc định.
-        formContainer.querySelectorAll("input, textarea, select").forEach((input) => {
+        formContainer.querySelectorAll(
+            "input, textarea, select, [contenteditable='true']"
+        ).forEach((input) => {
             if (input.type === "file") {
                 // Xóa tệp đã chọn.
                 input.value = "";
@@ -540,6 +572,7 @@ document.addEventListener("DOMContentLoaded", () => {
         urlPDFHienTai = ""; // Bỏ URL PDF hiện tại.
         urlVanBanDaiHienTai = ""; // Bỏ URL văn bản dài đã lưu.
         noiDungVanBanDaiCuoi = ""; // Xóa nội dung văn bản dài cũ.
+        noiDungHTMLVanBanDaiCuoi = "";
         duLieuQR = ""; // Xóa payload QR.
         duLieuGocQR = ""; // Xóa dữ liệu gốc.
         noiDungGocQR = ""; // Xóa nội dung gốc.

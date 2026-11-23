@@ -164,19 +164,27 @@ document.addEventListener("DOMContentLoaded", () => {
         const fields = document.querySelectorAll(
             "#dynamicFormContainer input[required], " +
             "#dynamicFormContainer textarea[required], " +
-            "#dynamicFormContainer select[required]"
+            "#dynamicFormContainer select[required], " +
+            '#dynamicFormContainer [data-qr-required="true"]'
         );
 
         for (const field of fields) {
+            const value = field.isContentEditable
+                ? field.innerText
+                : field.value;
             if (
                 field.type === "checkbox"
                     ? false
-                    : !field.value.trim()
+                    : !value.trim()
             ) {
                 field.reportValidity?.();
+                if (field.isContentEditable) {
+                    field.setAttribute("aria-invalid", "true");
+                }
                 field.focus();
                 return;
             }
+            field.removeAttribute("aria-invalid");
         }
 
         let qr = document.querySelector("#qrcode svg");

@@ -15,6 +15,10 @@ const VanBanQRScheme = new mongoose.Schema(
             type: String,
             required: true
         },
+        noiDungHTML: {
+            type: String,
+            default: ""
+        },
         ngayTao: {
             type: Date,
             default: Date.now

@@ -1,6 +1,6 @@
 "use strict";
 
-import { GIOI_HAN_VAN_BAN } from "./bieu_mau_nhap_qr.js?v=20261121-3";
+import { GIOI_HAN_VAN_BAN } from "./bieu_mau_nhap_qr.js?v=20261121-4";
 
 export function docGiaTri(id) { const input = document.getElementById("cml_" + id); return input ? input.value : ""; }
 
@@ -250,7 +250,7 @@ export function layNoiDungQR(tabHienTai, urlHinhAnhHienTai, urlPDFHienTai) {
     }
 
 export function createContentModule(state) {
-    async function taiVanBanDai(noiDung) {
+    async function taiVanBanDai(noiDung, noiDungHTML) {
         // API này phải được triển khai trong backend.
         const response = await fetch("/api/van-ban-qr", {
             method: "POST",
@@ -258,7 +258,7 @@ export function createContentModule(state) {
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ noiDung })
+            body: JSON.stringify({ noiDung, noiDungHTML })
         });
 
         const data = await response.json().catch(() => ({}));
@@ -276,21 +276,24 @@ export function createContentModule(state) {
     async function taoQRVanBanDai(
         noiDung,
         requestId,
-        choLuuLichSu = true
+        choLuuLichSu = true,
+        noiDungHTML = ""
     ) {
         let url;
 
         if (
             noiDung === state.noiDungVanBanDaiCuoi &&
+            noiDungHTML === state.noiDungHTMLVanBanDaiCuoi &&
             state.urlVanBanDaiHienTai
         ) {
             url = state.urlVanBanDaiHienTai;
         } else {
-            url = await taiVanBanDai(noiDung);
+            url = await taiVanBanDai(noiDung, noiDungHTML);
 
             if (requestId !== state.yeuCauMoiNhat) return;
 
             state.noiDungVanBanDaiCuoi = noiDung;
+            state.noiDungHTMLVanBanDaiCuoi = noiDungHTML;
             state.urlVanBanDaiHienTai = url;
         }
 
@@ -327,8 +330,16 @@ export function createContentModule(state) {
         // Đổi nội dung mới thì bỏ liên kết văn bản dài cũ.
         if (state.tabHienTai === "text") {
             const text = state.docGiaTri("duLieu");
+            const html =
+                document.getElementById("cml_duLieu")
+                    ?.dataset.hasFormatting
+                    ? document.getElementById("cml_duLieu").innerHTML
+                    : "";
 
-            if (text !== state.noiDungVanBanDaiCuoi) {
+            if (
+                text !== state.noiDungVanBanDaiCuoi ||
+                html !== state.noiDungHTMLVanBanDaiCuoi
+            ) {
                 state.urlVanBanDaiHienTai = "";
             }
         }

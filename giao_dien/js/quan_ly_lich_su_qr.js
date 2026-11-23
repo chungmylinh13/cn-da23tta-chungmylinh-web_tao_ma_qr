@@ -69,9 +69,9 @@ export function giaiMaWifi(payload) {
 import {
     GIOI_HAN_QR_TRUC_TIEP,
     taoBieuMau
-} from "./bieu_mau_nhap_qr.js?v=20261121-3";
+} from "./bieu_mau_nhap_qr.js?v=20261121-4";
 import { laySVGDaTao } from "./xuat_ma_qr.js?v=20261119-8";
-import { chuanHoaSoDienThoaiVietNam } from "./xu_ly_noi_dung_qr.js?v=20261121-3";
+import { chuanHoaSoDienThoaiVietNam } from "./xu_ly_noi_dung_qr.js?v=20261121-5";
 
 export function createHistoryModule(state) {
     function laySVGChoLichSu() {
@@ -387,7 +387,7 @@ export function createHistoryModule(state) {
         if (input) input.value = color;
     }
 
-    function dienNoiDungChinhSua(qr) {
+    async function dienNoiDungChinhSua(qr) {
         const payload =
             qr.du_lieu_goc_qr ||
             qr.du_lieu_qr ||
@@ -497,6 +497,53 @@ export function createHistoryModule(state) {
 
         if (
             state.tabHienTai === "text" &&
+            input &&
+            qr.noi_dung &&
+            payload !== qr.noi_dung
+        ) {
+            let urlVanBan;
+            try {
+                urlVanBan = new URL(payload, window.location.href);
+            } catch {
+                urlVanBan = null;
+            }
+
+            const maVanBan = urlVanBan?.pathname.match(
+                /^\/van-ban\/([a-f0-9]{32})\/?$/i
+            )?.[1];
+            if (urlVanBan?.origin === window.location.origin && maVanBan) {
+                const response = await fetch(
+                    "/api/van-ban-qr/" + encodeURIComponent(maVanBan),
+                    {
+                        credentials: "same-origin",
+                        cache: "no-store",
+                        headers: { Accept: "application/json" }
+                    }
+                );
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok || !data.thanhCong) {
+                    throw new Error(
+                        data.thongBao ||
+                            "Không tải được định dạng văn bản đã lưu."
+                    );
+                }
+
+                if (
+                    typeof data.noiDungHTML === "string" &&
+                    data.noiDungHTML
+                ) {
+                    input.innerHTML = data.noiDungHTML;
+                    input.dataset.hasFormatting =
+                        input.querySelector("*") ? "true" : "";
+                    state.noiDungVanBanDaiCuoi = input.value;
+                    state.noiDungHTMLVanBanDaiCuoi = input.innerHTML;
+                    state.urlVanBanDaiHienTai = urlVanBan.href;
+                }
+            }
+        }
+
+        if (
+            state.tabHienTai === "text" &&
             new TextEncoder().encode(input?.value || "").length >
                 GIOI_HAN_QR_TRUC_TIEP
         ) {
@@ -543,7 +590,7 @@ export function createHistoryModule(state) {
             state.khoaTheoDoiQRHienTai = "";
             if (state.tenMaQR) state.tenMaQR.value = qr.ten_ma_qr || "";
 
-            dienNoiDungChinhSua(qr);
+            await dienNoiDungChinhSua(qr);
 
             datMauKhoiTao("qrColor", qr.mau_qr || "#000000");
             datMauKhoiTao("bgColor", qr.mau_nen || "#ffffff");

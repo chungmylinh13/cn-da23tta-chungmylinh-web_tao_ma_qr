@@ -30,7 +30,8 @@ export const CAU_HINH = {
                 id: "duLieu",
                 label: "Nội dung văn bản",
                 type: "textarea",
-                placeholder: "Nhập nội dung bạn muốn tạo mã QR...",
+                placeholder: "Nhập hoặc dán nội dung văn bản...",
+                help: "Khi dán văn bản có định dạng, mã QR sẽ mở trang hiển thị nội dung đó.",
                 required: true
             }]
         },
@@ -150,6 +151,99 @@ export const CAU_HINH = {
         }
     };
 
+const THE_DINH_DANG_CHO_PHEP = new Set([
+    "A", "B", "BLOCKQUOTE", "BR", "CODE", "DEL", "DIV", "EM",
+    "H1", "H2", "H3", "H4", "H5", "H6", "I", "LI", "OL",
+    "P", "PRE", "S", "SPAN", "STRONG", "U", "UL"
+]);
+const THE_LOAI_BO_NOI_DUNG = new Set([
+    "SCRIPT", "STYLE", "IFRAME", "OBJECT", "EMBED", "SVG", "MATH",
+    "FORM", "INPUT", "BUTTON", "TEMPLATE"
+]);
+
+function lamSachHTMLDan(node) {
+    if (node.nodeType === Node.TEXT_NODE) {
+        return document.createTextNode(node.textContent || "");
+    }
+
+    if (node.nodeType !== Node.ELEMENT_NODE) return null;
+    if (THE_LOAI_BO_NOI_DUNG.has(node.tagName)) return null;
+
+    if (!THE_DINH_DANG_CHO_PHEP.has(node.tagName)) {
+        const fragment = document.createDocumentFragment();
+        node.childNodes.forEach((child) => {
+            const cleanChild = lamSachHTMLDan(child);
+            if (cleanChild) fragment.appendChild(cleanChild);
+        });
+        return fragment;
+    }
+
+    const element = document.createElement(node.tagName.toLowerCase());
+    if (node.tagName === "A") {
+        try {
+            const url = new URL(node.getAttribute("href") || "");
+            if (
+                ["http:", "https:", "mailto:"].includes(url.protocol)
+            ) {
+                element.href = url.href;
+                element.rel = "noopener noreferrer";
+                element.target = "_blank";
+            }
+        } catch {
+            // Bỏ liên kết không hợp lệ nhưng vẫn giữ lại nội dung chữ.
+        }
+    }
+
+    const style = node.getAttribute("style");
+    if (style) {
+        const safeStyles = [];
+        for (const [property, value] of style.split(";").map((rule) => {
+            const separator = rule.indexOf(":");
+            return separator < 0
+                ? ["", ""]
+                : [
+                    rule.slice(0, separator).trim().toLowerCase(),
+                    rule.slice(separator + 1).trim()
+                ];
+        })) {
+            const safeValue =
+                /^(#[\da-f]{3,8}|[a-z]+|rgba?\([\d.,%\s]+\))$/i.test(value) ||
+                /^\d+(?:\.\d+)?(?:px|pt|em|rem|%)$/i.test(value) ||
+                /^[\w\s,"'-]{1,80}$/.test(value);
+            if (
+                safeValue &&
+                ["color", "background-color", "font-size", "font-weight",
+                    "font-style", "text-decoration", "font-family"].includes(property)
+            ) {
+                safeStyles.push(`${property}:${value}`);
+            } else if (
+                property === "line-height" &&
+                /^\d+(?:\.\d+)?(?:px|pt|em|rem|%)?$/.test(value)
+            ) {
+                safeStyles.push(`${property}:${value}`);
+            } else if (
+                property === "list-style-type" &&
+                ["disc", "circle", "square", "decimal", "lower-alpha",
+                    "upper-alpha", "lower-roman", "upper-roman"].includes(value)
+            ) {
+                safeStyles.push(`${property}:${value}`);
+            } else if (
+                property === "text-align" &&
+                ["left", "right", "center", "justify"].includes(value)
+            ) {
+                safeStyles.push(`${property}:${value}`);
+            }
+        }
+        if (safeStyles.length) element.setAttribute("style", safeStyles.join(";"));
+    }
+
+    node.childNodes.forEach((child) => {
+        const cleanChild = lamSachHTMLDan(child);
+        if (cleanChild) element.appendChild(cleanChild);
+    });
+    return element;
+}
+
 
 export function taoTruongNhap(ctx, wrapper, field) {
         const label = document.createElement("label");
@@ -161,9 +255,74 @@ export function taoTruongNhap(ctx, wrapper, field) {
         let input;
 
         if (field.type === "textarea") {
-            input = document.createElement("textarea");
-            input.rows = 6;
-            input.maxLength = GIOI_HAN_VAN_BAN;
+            input = field.id === "duLieu"
+                ? document.createElement("div")
+                : document.createElement("textarea");
+            if (input.tagName === "TEXTAREA") {
+                input.rows = 6;
+                input.maxLength = GIOI_HAN_VAN_BAN;
+            } else {
+                input.contentEditable = "true";
+                input.setAttribute("role", "textbox");
+                input.setAttribute("aria-multiline", "true");
+                input.setAttribute("aria-label", field.label);
+                input.dataset.qrRequired = String(Boolean(field.required));
+                label.addEventListener("click", () => input.focus());
+                Object.defineProperty(input, "value", {
+                    configurable: true,
+                    get() {
+                        return this.innerText.replace(/\r\n/g, "\n");
+                    },
+                    set(value) {
+                        this.textContent = String(value || "");
+                        delete this.dataset.hasFormatting;
+                    }
+                });
+                input.addEventListener("paste", (event) => {
+                    event.preventDefault();
+                    const clipboard = event.clipboardData;
+                    const html = clipboard?.getData("text/html");
+                    const fragment = document.createDocumentFragment();
+
+                    if (html) {
+                        const template = document.createElement("template");
+                        template.innerHTML = html;
+                        template.content.childNodes.forEach((node) => {
+                            const cleanNode = lamSachHTMLDan(node);
+                            if (cleanNode) fragment.appendChild(cleanNode);
+                        });
+                    } else {
+                        const lines = (
+                            clipboard?.getData("text/plain") || ""
+                        ).replace(/\r\n?/g, "\n").split("\n");
+                        lines.forEach((line, index) => {
+                            if (index) fragment.appendChild(
+                                document.createElement("br")
+                            );
+                            fragment.appendChild(
+                                document.createTextNode(line)
+                            );
+                        });
+                    }
+
+                    const selection = window.getSelection();
+                    if (!selection?.rangeCount) {
+                        input.appendChild(fragment);
+                    } else {
+                        const range = selection.getRangeAt(0);
+                        range.deleteContents();
+                        range.insertNode(fragment);
+                        range.collapse(false);
+                        selection.removeAllRanges();
+                        selection.addRange(range);
+                    }
+                    input.dispatchEvent(new Event("input", { bubbles: true }));
+                });
+                input.addEventListener("input", () => {
+                    input.dataset.hasFormatting =
+                        input.querySelector("*") ? "true" : "";
+                });
+            }
             input.className = "input-chuan w-full resize-y";
         } else if (field.type === "select") {
             input = document.createElement("select");
@@ -191,6 +350,9 @@ export function taoTruongNhap(ctx, wrapper, field) {
 
         if (field.placeholder) {
             input.placeholder = field.placeholder;
+            if (input.isContentEditable) {
+                input.dataset.placeholder = field.placeholder;
+            }
         }
 
         if (field.id === "duLieu") {
@@ -326,6 +488,7 @@ import { taoKhuVucTaiTep } from "./tai_tep_qr.js?v=20261120-6";
             ctx.urlPDFHienTai = "";
             ctx.urlVanBanDaiHienTai = "";
             ctx.noiDungVanBanDaiCuoi = "";
+            ctx.noiDungHTMLVanBanDaiCuoi = "";
         }
 
         ctx.tabHienTai = tab;

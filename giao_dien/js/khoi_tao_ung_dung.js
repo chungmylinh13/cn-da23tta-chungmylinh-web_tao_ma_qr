@@ -35,8 +35,8 @@ function taiScript(duongDan) {
 
     // 2. Nạp các file JS logic (vì các file này cùng nằm trong thư mục js/ với khoi_tao_ung_dung.js)
     await taiScript("/js/xac_thuc_hearder.js?v=20261119-4");
-    await taiScript("/js/dieu_khien_buoc_qr.js?v=20261121-10");
-    await import("/js/tao_ma_qr.js?v=20261121-4");
+    await taiScript("/js/dieu_khien_buoc_qr.js?v=20261121-11");
+    await import("/js/tao_ma_qr.js?v=20261121-6");
 
     // 3. Kích hoạt sự kiện DOMContentLoaded
     if (document.readyState !== "loading") {

@@ -216,6 +216,12 @@ router.get("/:token", async (req, res) => {
         }
 
         if (maQR.loai_ma_qr === "text") {
+            const noiDungGoc = maQR.du_lieu_goc_qr || "";
+            const urlTrangNoiDung = layURLHopLe(noiDungGoc);
+            if (urlTrangNoiDung && noiDungGoc !== maQR.noi_dung) {
+                return res.redirect(302, urlTrangNoiDung);
+            }
+
             return res.type("text/plain").send(
                 maQR.noi_dung || maQR.du_lieu_goc_qr || ""
             );
