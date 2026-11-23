@@ -91,6 +91,17 @@
       color: #9333EA;
       font-weight: 600;
     }
+    #khuVucTrangTriQR [data-cy="radio-group-qr-logo"] .radio-option:not([data-cy="radio-option-logo-style-none"]):not([data-cy="radio-option-logo-style-custom"]) .radio-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
 
     /* Tùy chỉnh input color */
     #khuVucTrangTriQR input[type="color"] {

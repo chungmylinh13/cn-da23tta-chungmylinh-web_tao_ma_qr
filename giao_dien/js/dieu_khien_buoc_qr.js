@@ -158,7 +158,15 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
 }
-    grid?.addEventListener("click",e=>{if(e.target.closest("[data-tab]"))setTimeout(()=>setStep(1),0);});
+    grid?.addEventListener("click", e => {
+        if (!e.target.closest("[data-tab]")) return;
+        const noneLogo = document.getElementById("radio-logo-style-none");
+        if (noneLogo) {
+            noneLogo.checked = true;
+            noneLogo.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        setTimeout(() => setStep(1), 0);
+    });
     document.getElementById("btnTiepTucTuyChinh")
     ?.addEventListener("click", async (event) => {
         const fields = document.querySelectorAll(
@@ -384,7 +392,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll('#khuVucTrangTriQR input[name="qr-logo"]').forEach(radio => {
         radio.addEventListener("change", () => capNhatLogo(radio));
     });
-    // Logo Website được chọn mặc định cũng phải được đưa vào QR.
+    // Đồng bộ trạng thái mặc định không có logo với mã QR.
     const initialLogo = document.querySelector('#khuVucTrangTriQR input[name="qr-logo"]:checked');
     if (initialLogo && initialLogo.value !== "custom") capNhatLogo(initialLogo);
     $("hide-bg-dots-toggle")?.addEventListener("change", () => {

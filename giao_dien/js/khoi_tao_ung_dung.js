@@ -28,14 +28,14 @@ function taiScript(duongDan) {
         napThanhPhanHTML("vung-chon-loai-qr", "thanh_phan/chon_loai_qr.html"),
         napThanhPhanHTML(
             "vung-trang-tri-qr",
-            "thanh_phan/trang_tri_qr.html?v=20261119-8"
+            "thanh_phan/trang_tri_qr.html?v=20261123-1"
         ),
         napThanhPhanHTML("vung-xem-truoc-qr", "thanh_phan/xem_truoc_qr.html")
     ]);
 
     // 2. Nạp các file JS logic (vì các file này cùng nằm trong thư mục js/ với khoi_tao_ung_dung.js)
     await taiScript("/js/xac_thuc_hearder.js?v=20261119-4");
-    await taiScript("/js/dieu_khien_buoc_qr.js?v=20261121-11");
+    await taiScript("/js/dieu_khien_buoc_qr.js?v=20261123-1");
     await import("/js/tao_ma_qr.js?v=20261121-6");
 
     // 3. Kích hoạt sự kiện DOMContentLoaded
