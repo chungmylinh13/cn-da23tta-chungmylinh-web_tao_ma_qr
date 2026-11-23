@@ -43,6 +43,10 @@
             padding: 0 10px;
         }
 
+        .thanhCongCu[hidden] {
+            display: none;
+        }
+
         .nhomTaiPDF {
             display: flex;
             flex-direction: column;
@@ -203,7 +207,7 @@
 <body>
     <main>
 
-        <header class="thanhCongCu">
+        <header id="thanhCongCu" class="thanhCongCu">
             <div class="nhomTaiPDF">
                 <a id="btnTaiPDF" class="btnTaiPDF" href="#" hidden>
                     <i class="fa-solid fa-download"></i>
@@ -476,6 +480,7 @@
                 location.pathname === "/xem-pdf";
 
             if (laTrangVanBan) {
+                $("thanhCongCu").hidden = true;
                 taiVanBan();
             } else if (laTrangPDF) {
                 taiPDF();
