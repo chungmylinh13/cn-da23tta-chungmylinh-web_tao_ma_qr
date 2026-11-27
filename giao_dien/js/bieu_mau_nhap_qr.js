@@ -24,28 +24,27 @@ export const CAU_HINH = {
 
         text: {
             title: "Nhập văn bản",
-            desc: "Nhập văn bản tiếng Việt hoặc đoạn văn dài.",
+            desc: "Nhập văn bản.",
             icon: "fa-solid fa-align-left",
             fields: [{
                 id: "duLieu",
                 label: "Nội dung văn bản",
                 type: "textarea",
                 placeholder: "Nhập hoặc dán nội dung văn bản...",
-                help: "Khi dán văn bản có định dạng, mã QR sẽ mở trang hiển thị nội dung đó.",
                 required: true
             }]
         },
 
         image: {
             title: "Tạo QR hình ảnh",
-            desc: "Tải ảnh lên máy chủ để tạo mã QR chứa đường dẫn ảnh.",
+            desc: "Tải ảnh lên.",
             icon: "fa-regular fa-image",
             fields: []
         },
 
         pdf: {
             title: "Tạo QR tài liệu PDF",
-            desc: "Tải PDF lên máy chủ để tạo mã QR mở tài liệu.",
+            desc: "Tải PDF lên.",
             icon: "fa-solid fa-file-pdf",
             fields: []
         },
