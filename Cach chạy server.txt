@@ -1,13 +1,23 @@
-1. mở mongodb
+1. Khởi động MongoDB.
 
-2.Mở PowerShell tại thư mục dự án chạy lệnh dưới
+2. Mở PowerShell tại thư mục dự án. Cài dependency nếu đây là lần đầu chạy:
 
-cd "D:\DO AN CN\web_tao_ma_qr"
-$env:QR_PUBLIC_BASE_URL = "https://handsaw-immunize-divisible.ngrok-free.dev"
-node server.js
+   npm install
 
-3.Mở một cửa sổ PowerShell khác, chuyển đến thư mục chứa ngrok.exe rồi chạy:
+3. Tạo file cấu hình nếu chưa có:
 
-.\ngrok.exe http 3000
+   Copy-Item .env.example .env
 
-Giữ cửa sổ ngrok mở và kiểm tra trạng thái online
+   Tạo secret bằng lệnh dưới đây, sau đó chép kết quả vào SESSION_SECRET trong .env:
+
+   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+
+4. Chạy ứng dụng:
+
+   node server.js
+
+5. Mở http://localhost:3000.
+
+Để truy cập công khai, mở terminal thứ hai, chạy ngrok http 3000 rồi đặt QR_PUBLIC_BASE_URL thành URL HTTPS hiện tại của tunnel trước khi khởi động máy chủ. Không dùng URL tunnel cũ.
+
+Không tải file .env lên GitHub. File này có thông tin cấu hình riêng của máy.
