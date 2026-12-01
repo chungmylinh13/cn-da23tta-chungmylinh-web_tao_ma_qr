@@ -5,6 +5,8 @@
 - Node.js
 - MongoDB chạy cục bộ tại `mongodb://127.0.0.1:27017`
 
+Không cần cài ngrok hoặc MailHog để chạy ứng dụng trên localhost. Đây là các công cụ tùy chọn cho truy cập công khai và kiểm thử email.
+
 ## Thiết lập
 
 Từ thư mục gốc của repository, cài dependency và tạo cấu hình môi trường:
@@ -36,14 +38,30 @@ Mở `http://localhost:3000`. Để các liên kết tuyệt đối được t�
 
 ## Chạy qua ngrok
 
-Mở một terminal để chạy máy chủ. Trong terminal khác, chạy ngrok:
+Ngrok không được lưu trong repository. Cài ngrok riêng theo [trang tải chính thức](https://ngrok.com/download) và hoàn thành các bước thiết lập tài khoản nếu được yêu cầu.
+
+Mở một terminal để chạy máy chủ. Trong terminal khác, chạy ngrok nếu đã thêm vào PATH:
 
 ```powershell
-.\ngrok.exe http 3000
+ngrok http 3000
 ```
 
-Nếu cần đặt URL công khai tường minh, đặt `QR_PUBLIC_BASE_URL` thành URL HTTPS hiện tại do ngrok cung cấp trước khi khởi động `node server.js`. Đừng dùng URL tunnel cũ; URL ngrok miễn phí có thể thay đổi. Một giá trị `QR_PUBLIC_BASE_URL` cố định sẽ được dùng cho liên kết tạo ra dù trình duyệt đang mở bằng localhost hay ngrok.
+Nếu chạy từ thư mục vừa tải ngrok về thay vì thêm vào PATH, dùng `.\ngrok.exe http 3000` tại thư mục chứa file đó.
+
+Đặt `QR_PUBLIC_BASE_URL` trong `.env` thành URL HTTPS hiện tại do ngrok cung cấp, rồi khởi động lại máy chủ. Đừng dùng URL tunnel cũ; URL ngrok miễn phí có thể thay đổi. Một giá trị cố định sẽ được dùng cho liên kết tạo ra dù trình duyệt đang mở bằng localhost hay ngrok. Khi quay lại dùng localhost, xóa giá trị này và khởi động lại máy chủ.
 
 ## Email đặt lại mật khẩu
 
-SMTP là tùy chọn. Điền `SMTP_HOST`, `SMTP_PORT` và các biến SMTP liên quan trong `.env` nếu cần kiểm thử gửi email. Nếu chưa cấu hình SMTP, chức năng gửi email đặt lại mật khẩu sẽ không hoạt động.
+SMTP là tùy chọn. Nếu không cấu hình SMTP, chức năng gửi email đặt lại mật khẩu sẽ không hoạt động; các chức năng khác vẫn chạy.
+
+Để kiểm thử email cục bộ, cài MailHog riêng theo [trang dự án](https://github.com/mailhog/MailHog) và khởi động MailHog. Thiết lập trong `.env`:
+
+```env
+SMTP_HOST=127.0.0.1
+SMTP_PORT=1025
+SMTP_SECURE=false
+SMTP_USER=
+SMTP_PASS=
+```
+
+MailHog nhận email thử nghiệm qua SMTP cục bộ, thường tại cổng `1025`; mở giao diện hộp thư tại `http://localhost:8025`. Email được giữ trong hộp thư thử nghiệm, không gửi tới người nhận thật.

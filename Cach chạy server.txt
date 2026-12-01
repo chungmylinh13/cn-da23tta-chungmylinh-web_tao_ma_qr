@@ -18,6 +18,13 @@
 
 5. Mở http://localhost:3000.
 
-Để truy cập công khai, mở terminal thứ hai, chạy ngrok http 3000 rồi đặt QR_PUBLIC_BASE_URL thành URL HTTPS hiện tại của tunnel trước khi khởi động máy chủ. Không dùng URL tunnel cũ.
+Ngrok và MailHog không cần thiết để chạy ứng dụng trên localhost.
+
+Nếu muốn truy cập công khai hoặc quét QR bằng điện thoại:
+   - Cài ngrok riêng (không kèm trong repository).
+   - Chạy ngrok http 3000 trong terminal khác.
+   - Đặt QR_PUBLIC_BASE_URL thành URL HTTPS hiện tại của tunnel trong .env rồi khởi động lại máy chủ.
+
+MailHog chỉ cần nếu muốn kiểm thử email đặt lại mật khẩu. Cài riêng và cấu hình SMTP_HOST=127.0.0.1, SMTP_PORT=1025, SMTP_SECURE=false trong .env. Không có SMTP thì chỉ chức năng gửi email đặt lại mật khẩu bị tắt.
 
 Không tải file .env lên GitHub. File này có thông tin cấu hình riêng của máy.

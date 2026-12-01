@@ -38,7 +38,7 @@
 
 ## Cài đặt và chạy
 
-Yêu cầu Node.js và MongoDB đang chạy trên máy. Ứng dụng hiện kết nối tới MongoDB tại `mongodb://127.0.0.1:27017/CNWEBQR`.
+Để chạy ứng dụng trên máy, cần Node.js và MongoDB đang chạy tại `mongodb://127.0.0.1:27017/CNWEBQR`. **Không cần ngrok hoặc MailHog để dùng các chức năng cơ bản trên localhost.**
 
 1. Cài các dependency:
 
@@ -70,9 +70,10 @@ Yêu cầu Node.js và MongoDB đang chạy trên máy. Ứng dụng hiện kế
 
 Hướng dẫn cấu hình chi tiết có trong [setup/README.md](./setup/README.md). File [Cach chạy server.txt](<./Cach chạy server.txt>) và [huong_dan_chay_moi.docx](./huong_dan_chay_moi.docx) là tài liệu bổ sung.
 
-## Chạy qua ngrok
+## Công cụ tùy chọn
 
-Để tạo liên kết công khai dùng được khi quét QR từ thiết bị khác, chạy máy chủ và ngrok theo hướng dẫn trong `setup/README.md`. Khi dùng `QR_PUBLIC_BASE_URL`, đặt giá trị thành URL HTTPS hiện tại do ngrok cung cấp. URL này được dùng để tạo liên kết tuyệt đối; khi thử riêng trên localhost, hãy bỏ biến đó và khởi động lại máy chủ.
+- **ngrok:** chỉ cần khi muốn đưa localhost ra Internet hoặc quét QR từ thiết bị khác. Cài ngrok riêng theo [hướng dẫn chính thức](https://ngrok.com/download); binary không nằm trong repository. Xem [setup/README.md](./setup/README.md) để cấu hình URL tunnel.
+- **MailHog:** chỉ cần khi muốn kiểm thử email đặt lại mật khẩu cục bộ. Cài riêng; nếu không cấu hình SMTP thì chức năng gửi email đặt lại mật khẩu không hoạt động, các chức năng QR khác vẫn dùng được.
 
 ## Báo cáo và tài liệu đồ án
 
