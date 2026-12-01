@@ -527,6 +527,51 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Export workflows are handled by xuat_ma_qr.js.
 
+    function datLaiTrangTriQR() {
+        const controls = document.querySelectorAll(
+            "#khuVucTrangTriQR input, " +
+            "#khuVucTrangTriQR select, " +
+            "#khuVucTrangTriQR textarea, " +
+            "#cmlQrCompat input, #cmlQrCompat select, #cmlQrCompat textarea"
+        );
+        const dangNapThietLapCu = window.cmlDangNapThietLapQR;
+
+        window.cmlDangNapThietLapQR = true;
+        try {
+            controls.forEach((control) => {
+                if (control.type === "file") {
+                    control.value = "";
+                } else if (
+                    control.type === "checkbox" ||
+                    control.type === "radio"
+                ) {
+                    control.checked = control.defaultChecked;
+                } else if (control.tagName === "SELECT") {
+                    const defaultIndex = Array.from(control.options).findIndex(
+                        (option) => option.defaultSelected
+                    );
+                    control.selectedIndex = defaultIndex >= 0 ? defaultIndex : 0;
+                } else {
+                    control.value = control.defaultValue;
+                }
+            });
+
+            controls.forEach((control) => {
+                if (control.type === "file") return;
+                if (control.type === "radio" && !control.checked) return;
+
+                const eventName =
+                    control.type === "color" || control.type === "range" ||
+                    control.tagName === "TEXTAREA"
+                        ? "input"
+                        : "change";
+                control.dispatchEvent(new Event(eventName, { bubbles: true }));
+            });
+        } finally {
+            window.cmlDangNapThietLapQR = dangNapThietLapCu;
+        }
+    }
+
     function lamMoi(hienThongBao = true) { // Đặt lại biểu mẫu và trạng thái QR về ban đầu.
         clearTimeout(boHenVanBanDai); // Hủy yêu cầu văn bản dài đang chờ.
         clearTimeout(boHenLuuLichSu); // Hủy lần lưu lịch sử đang chờ.
@@ -583,6 +628,9 @@ document.addEventListener("DOMContentLoaded", () => {
         dangChinhSuaQR = false;
         cacKhoaDaLuu.clear();
 
+        xoaQRPreview(); // Xóa QR trước khi các điều khiển trang trí phát sự kiện.
+        datLaiTrangTriQR(); // Đặt màu, logo, kiểu mẫu và khung về mặc định.
+
         // Giải phóng ảnh/PDF xem trước.
         formContainer.querySelectorAll("img, iframe").forEach((element) => { // Gỡ nguồn ảnh/PDF để nhả tài nguyên.
             element.removeAttribute("src");
@@ -611,7 +659,6 @@ document.addEventListener("DOMContentLoaded", () => {
             if (status) status.textContent = "";
         });
 
-        xoaQRPreview(); // Xóa SVG QR hiện tại.
         taoQRTuBieuMau(false, false); // Gọi lại quy trình mà không bật lưu lịch sử.
 
         if (hienThongBao) {
