@@ -119,9 +119,10 @@ textarea:focus-visible {
 }
 
 .input-chuan[contenteditable="true"] {
-    min-height: 180px;
+    height: 180px;
     white-space: normal;
     overflow-y: auto;
+    resize: none;
 }
 
 .input-chuan[contenteditable="true"]:empty::before {

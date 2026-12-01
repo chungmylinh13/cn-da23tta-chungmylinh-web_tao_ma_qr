@@ -322,7 +322,9 @@ export function taoTruongNhap(ctx, wrapper, field) {
                         input.querySelector("*") ? "true" : "";
                 });
             }
-            input.className = "input-chuan w-full resize-y";
+            input.className = field.id === "duLieu"
+                ? "input-chuan w-full"
+                : "input-chuan w-full resize-y";
         } else if (field.type === "select") {
             input = document.createElement("select");
             input.className = "input-chuan w-full";
