@@ -8,4 +8,4 @@ Thư mục này dùng để lưu luận văn và tài liệu liên quan. Đặt 
 - `abs/`: bản tóm tắt đồ án/luận văn.
 - `refs/`: tài liệu tham khảo, trích dẫn và nguồn nghiên cứu.
 
-Hiện chưa có tài liệu luận văn hoặc tài liệu tham khảo được cung cấp.
+
