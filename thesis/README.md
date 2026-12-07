@@ -1,11 +1,11 @@
 # Tài liệu đồ án
 
-Lưu tài liệu đồ án vào thư mục con phù hợp:
+Thư mục này dùng để lưu luận văn và tài liệu liên quan. Đặt file vào thư mục con phù hợp:
 
-- `doc/`: tài liệu Word
-- `pdf/`: tài liệu PDF
-- `html/`: tài liệu dạng web
-- `abs/`: báo cáo/thuyết trình đa phương tiện như PPT hoặc AVI
-- `refs/`: tài liệu tham khảo
+- `doc/`: bản thảo và tài liệu Word (`.doc`, `.docx`).
+- `pdf/`: luận văn hoặc tài liệu đồ án dạng PDF.
+- `html/`: tài liệu hoặc nội dung đồ án dạng HTML.
+- `abs/`: bản tóm tắt đồ án/luận văn.
+- `refs/`: tài liệu tham khảo, trích dẫn và nguồn nghiên cứu.
 
-Hiện chưa có tài liệu thesis được cung cấp cho repository.
+Hiện chưa có tài liệu luận văn hoặc tài liệu tham khảo được cung cấp.

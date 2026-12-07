@@ -1,7 +1,8 @@
 1. Khởi động MongoDB.
 
-2. Mở PowerShell tại thư mục dự án. Cài dependency nếu đây là lần đầu chạy:
+2. Mở PowerShell tại thư mục gốc repository, vào thư mục ứng dụng và cài dependency nếu đây là lần đầu chạy:
 
+   Set-Location .\scr\web_tao_ma_qr
    npm install
 
 3. Tạo file cấu hình nếu chưa có:

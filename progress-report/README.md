@@ -1,5 +1,10 @@
 # Báo cáo tiến độ
 
-Thêm báo cáo tiến độ hàng tuần vào thư mục này. Có thể đặt tên file theo định dạng `YYYY-WW.md` (ví dụ `2026-49.md`) và ghi rõ công việc đã hoàn thành, công việc đang thực hiện, khó khăn và kế hoạch tuần tiếp theo.
+Thư mục này lưu báo cáo tiến độ đồ án theo từng tuần. Đặt các báo cáo PDF tại đây, ví dụ:
 
-Hiện chưa có báo cáo tiến độ được cung cấp cho repository.
+- `bao_cao_tien_do_tuan_1.pdf`
+- `bao_cao_tien_do_tuan_2.pdf`
+
+Mỗi báo cáo nên nêu công việc đã hoàn thành, công việc đang thực hiện, khó khăn và kế hoạch tiếp theo.
+
+Hiện chưa có file báo cáo tiến độ PDF trong thư mục này.
