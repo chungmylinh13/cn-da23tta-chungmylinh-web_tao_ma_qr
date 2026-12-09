@@ -2,7 +2,11 @@ node_modules/
 .env
 .env.*
 !.env.example
-uploads/
+/uploads/
+/scr/web_tao_ma_qr/uploads/pdf/*
+!/scr/web_tao_ma_qr/uploads/pdf/.gitkeep
+/scr/web_tao_ma_qr/uploads/qr-images/*
+!/scr/web_tao_ma_qr/uploads/qr-images/.gitkeep
 ngrok-v3-stable-windows-amd64/
 MailHog_windows_386.exe
 *.log
