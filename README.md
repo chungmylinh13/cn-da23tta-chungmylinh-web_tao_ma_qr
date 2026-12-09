@@ -58,13 +58,13 @@ CML-QR là ứng dụng web cho phép tạo, tùy chỉnh, tải xuống và qu�
 |-- setup/             # Hướng dẫn cài đặt, chạy ứng dụng
 |-- scr/               # Mã nguồn
 |   `-- web_tao_ma_qr/
-|       |-- giao_dien/         # Giao diện: HTML, CSS, JavaScript
-|       |-- may_chu/           # API Express
-|       |-- cau_truc_du_lieu/  # Mongoose model
-|       |-- uploads/           # PDF, ảnh tải lên (tự tạo, không commit)
+|       |-- giao_dien/         
+|       |-- may_chu/           
+|       |-- cau_truc_du_lieu/  
+|       |-- uploads/           
 |       `-- server.js
-|-- progress-report/   # [bắt buộc] Báo cáo tiến độ hằng tuần
-|-- thesis/            # [bắt buộc] Tài liệu đồ án (doc, pdf, html, abs, refs)
+|-- progress-report/   #  Báo cáo tiến độ hằng tuần
+|-- thesis/            #  Tài liệu đồ án (doc, pdf, html, abs, refs)
 |-- README.md
 `-- .gitignore
 ```
